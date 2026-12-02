@@ -1,0 +1,19 @@
+{
+  "id": "melekbengi/mobilefog-render-demo-clean32",
+  "title": "MobileFOG Render Demo Clean32",
+  "code_file": "04_render_demo_videos_clean32_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "melekbengi/parkinson"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "melekbengi/parkinsonfp-biomed"
+  ],
+  "model_sources": []
+}

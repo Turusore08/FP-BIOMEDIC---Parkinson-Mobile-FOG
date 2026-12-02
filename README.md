@@ -20,7 +20,8 @@ Pipeline deteksi *Freezing of Gait* (FoG) ringan berbasis video smartphone mengg
 ├── notebooks/                     # Notebook eksperimen Kaggle (urutan pipeline)
 │   ├── 01_extract_yolo26_patientlock.ipynb   # Ekstraksi YOLO26n-pose + PatientLock (35 subjek / 71 video)
 │   ├── 02_extract_yolo26_clean32.ipynb       # Ekstraksi versi bersih (32 subjek / 66 video; buang 15,24,27)
-│   └── 03_train_4models_loso_kaggle.ipynb    # Training 4 model (Fixed Split 16 run + LOSO)
+│   ├── 03_train_4models_loso_kaggle.ipynb    # Training 4 model (Fixed Split 16 run + LOSO)
+│   └── kaggle_render_demo/                   # Kernel Kaggle siap-push untuk render demo BBox + Denoised
 ├── scripts/
 │   ├── render_pose_demo_videos.py # Render overlay skeleton 17-keypoint & HUD FoG pada video uji
 │   └── slides/
