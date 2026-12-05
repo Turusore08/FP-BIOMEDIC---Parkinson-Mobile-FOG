@@ -47,3 +47,6 @@ Thumbs.db
 /dwpose/output/**/*.mp4
 /dwpose/output/full_videos/_done.txt
 /dwpose/output/ablation_keypoints/_yolo_raw/
+
+# YOLO Kaggle run outputs (large): keep the run notebook, not the zip
+/yolo_results/**/*.zip

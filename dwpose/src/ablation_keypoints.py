@@ -42,7 +42,7 @@ RAW_DIRS = {
     "dwpose": REPO / "dwpose/output/results_patientlock/mobilefog_dwpose_patientlock/01_extracted_poses_raw/dwpose_m",
     "yolo": OUT_DIR / "_yolo_raw" / "mobilefog_rhama_patientlock/01_extracted_poses_raw/yolo26n_rhama",
 }
-YOLO_ZIP = REPO / "New folder" / "results.zip"
+YOLO_ZIP = REPO / "yolo_results" / "kaggle_run_patientlock35" / "results.zip"
 WINDOWS_DWPOSE = REPO / "dwpose/output/results_patientlock/mobilefog_dwpose_patientlock/02_processed_scenarios/D_windowed_stgcn_cls"
 
 SPLITS = ["train", "val", "test"]
