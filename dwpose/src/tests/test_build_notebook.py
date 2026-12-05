@@ -8,14 +8,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from dwpose_src import build_notebook as bn
-from dwpose_src import extract_worker as ew
-from dwpose_src.nb_helpers import (eta_hours, find_bbox_root, find_dataset_root, require_cuda_provider,
+from dwpose.src import build_notebook as bn
+from dwpose.src import extract_worker as ew
+from dwpose.src.nb_helpers import (eta_hours, find_bbox_root, find_dataset_root, require_cuda_provider,
                                       restore_previous_outputs)
-from dwpose_src.rhama_cells import RHAMA_CELL_IDS, load_rhama_cells, transform_rhama_source
-from dwpose_src.tests.test_extract_worker import CFG, FakeModels, _make_bbox, _make_video
+from dwpose.src.rhama_cells import RHAMA_CELL_IDS, load_rhama_cells, transform_rhama_source
+from dwpose.src.tests.test_extract_worker import CFG, FakeModels, _make_bbox, _make_video
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 
 
 # ---------- nb_helpers ----------
@@ -142,7 +142,7 @@ def test_inlined_sources_are_not_altered(tmp_path, monkeypatch):
 
 def test_inlined_worker_runs_standalone(tmp_path):
     src = bn.worker_source()
-    assert "inline-strip" not in src and "dwpose_src" not in src
+    assert "inline-strip" not in src and "dwpose.src" not in src
     ns = {"__name__": "dwpose_worker"}
     exec(compile(src, "worker", "exec"), ns)
     vp = _make_video(tmp_path / "v.mp4")
@@ -155,7 +155,7 @@ def test_inlined_worker_runs_standalone(tmp_path):
 
 def test_inlined_qc_runs_standalone(tmp_path):
     src = bn.qc_source()
-    assert "inline-strip" not in src and "dwpose_src" not in src
+    assert "inline-strip" not in src and "dwpose.src" not in src
     ns = {"__name__": "qc"}
     exec(compile(src, "qc", "exec"), ns)
     for name in ("qc_trial", "event_frames", "plot_signals", "render_clip", "clip_windows",

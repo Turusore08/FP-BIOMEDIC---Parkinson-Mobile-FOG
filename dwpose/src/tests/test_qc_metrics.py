@@ -1,6 +1,6 @@
 import numpy as np
 
-from dwpose_src.qc_metrics import QC_THRESHOLDS, event_frames, leg_length_px, qc_trial
+from dwpose.src.qc_metrics import QC_THRESHOLDS, event_frames, leg_length_px, qc_trial
 
 FPS = 30.0
 T = 1800  # 60 s

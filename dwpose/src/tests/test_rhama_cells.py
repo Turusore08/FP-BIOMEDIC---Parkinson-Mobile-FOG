@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-from dwpose_src.rhama_cells import (
+from dwpose.src.rhama_cells import (
     REPLACEMENTS,
     RHAMA_CELL_IDS,
     load_rhama_cells,
@@ -11,7 +11,7 @@ from dwpose_src.rhama_cells import (
     transform_rhama_source,
 )
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 RHAMA_NB = REPO / "yolo_notebooks" / "01_extract_yolo26_patientlock.ipynb"
 
 

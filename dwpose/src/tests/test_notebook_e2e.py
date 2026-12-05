@@ -11,11 +11,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from dwpose_src import build_notebook as bn
-from dwpose_src import extract_worker as ew
-from dwpose_src.tests.e2e.make_dataset import N_FRAMES, make_bboxes, make_dataset
+from dwpose.src import build_notebook as bn
+from dwpose.src import extract_worker as ew
+from dwpose.src.tests.e2e.make_dataset import N_FRAMES, make_bboxes, make_dataset
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 E2E = Path(__file__).resolve().parent / "e2e"
 
 pytestmark = pytest.mark.skipif(not (REPO / "dataset" / "train" / "videos").exists(), reason="needs dataset/")

@@ -5,9 +5,9 @@ from pathlib import Path
 
 import numpy as np
 
-from dwpose_src import patient_lock as pl
+from dwpose.src import patient_lock as pl
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 
 
 def _team_worker_src():
