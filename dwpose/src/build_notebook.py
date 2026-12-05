@@ -1,6 +1,6 @@
 """Generate MobileFOG_DWPose_Extraction_QC.ipynb (self-contained Kaggle notebook).
 
-Usage:  python dwpose_src/build_notebook.py
+Usage:  python dwpose/src/build_notebook.py
 Spec:   docs/superpowers/specs/2026-11-22-dwpose-extraction-qc-design.md
 """
 from __future__ import annotations
@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 
 PKG = Path(__file__).resolve().parent
-REPO = PKG.parent
+REPO = PKG.parent.parent
 sys.path.insert(0, str(REPO))
 
-from dwpose_src.rhama_cells import (  # noqa: E402
+from dwpose.src.rhama_cells import (  # noqa: E402
     RHAMA_CELL_IDS,
     load_rhama_cells,
     rhama_constants_block,
@@ -21,7 +21,7 @@ from dwpose_src.rhama_cells import (  # noqa: E402
 )
 
 RHAMA_NB = REPO / "yolo_notebooks" / "01_extract_yolo26_patientlock.ipynb"
-OUT_NB = REPO / "dwpose_notebooks" / "MobileFOG_DWPose_Extraction_QC.ipynb"
+OUT_NB = REPO / "dwpose" / "notebooks" / "MobileFOG_DWPose_Extraction_QC.ipynb"
 DET_URL = "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_m_8xb8-300e_humanart-c2c7a14a.zip"
 POSE_URL = "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-ucoco_dw-ucoco_270e-256x192-c8b76419_20230728.zip"
 

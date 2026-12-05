@@ -4,16 +4,16 @@ Every cell is copied VERBATIM except an exact, counted list of string replacemen
 team member names removed, paths pointed at the DWPose PatientLock output, and the LOSO scenario
 fixed to "B_15hz" (decided without looking at test scores; "AUTO_BEST" picks by test PR-AUC).
 
-Usage:  python dwpose_src/build_training_notebook.py
+Usage:  python dwpose/src/build_training_notebook.py
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parents[2]
 TEAM_NB = REPO / "yolo_notebooks" / "03_train_4models_loso_kaggle.ipynb"
-OUT_NB = REPO / "dwpose_notebooks" / "MobileFOG_DWPose_Training_4Models_Kaggle.ipynb"
+OUT_NB = REPO / "dwpose" / "notebooks" / "MobileFOG_DWPose_Training_4Models_Kaggle.ipynb"
 
 # Applied in order (longest/most specific first).
 REPLACEMENTS = {

@@ -1,0 +1,18 @@
+{
+  "dwpose": {
+    "L_Hip": 0.107,
+    "R_Hip": 0.183,
+    "L_Knee": 0.101,
+    "R_Knee": 0.097,
+    "L_Ankle": 0.003,
+    "R_Ankle": 0.002
+  },
+  "yolo": {
+    "L_Hip": 9.269,
+    "R_Hip": 8.276,
+    "L_Knee": 0.411,
+    "R_Knee": 0.277,
+    "L_Ankle": 0.133,
+    "R_Ankle": 0.125
+  }
+}

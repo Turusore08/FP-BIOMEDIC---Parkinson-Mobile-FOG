@@ -10,12 +10,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from dwpose_src.build_notebook import DET_URL, POSE_URL
-from dwpose_src.extract_worker import build_models, check_providers, extract_video
-from dwpose_src.qc_metrics import qc_trial
-from dwpose_src.qc_visual import render_clip
+from dwpose.src.build_notebook import DET_URL, POSE_URL
+from dwpose.src.extract_worker import build_models, check_providers, extract_video
+from dwpose.src.qc_metrics import qc_trial
+from dwpose.src.qc_visual import render_clip
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 VIDEO = REPO / "dataset" / "train" / "videos" / "PDFE02_1.mp4"
 LB6 = [11, 12, 13, 14, 15, 16]
 N = 180

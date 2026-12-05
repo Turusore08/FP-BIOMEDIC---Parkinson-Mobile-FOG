@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from dwpose_src import build_training_notebook as bt
+from dwpose.src import build_training_notebook as bt
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 NAMES = re.compile(r"(?<![a-z])(rhama|sultan|faiz|panji|arya|hamdi|jailani|daulay|hizbullah)(?![a-z])", re.I)
 
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from dwpose_src import extract_worker as ew
+from dwpose.src import extract_worker as ew
 
 W, H = 160, 120
 PBOX = np.array([0.30, 0.10, 0.70, 0.90], np.float32)          # patient box (normalised)

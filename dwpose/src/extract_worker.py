@@ -18,7 +18,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from dwpose_src.patient_lock import _crop_and_mask_patient, frame_supervisor_boxes, pick_box_in_crop  # inline-strip
+from dwpose.src.patient_lock import _crop_and_mask_patient, frame_supervisor_boxes, pick_box_in_crop  # inline-strip
 
 DET_INPUT_SIZE = (640, 640)
 POSE_INPUT_SIZE = (192, 256)

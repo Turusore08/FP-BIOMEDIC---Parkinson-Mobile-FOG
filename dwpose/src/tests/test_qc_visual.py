@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from dwpose_src.qc_visual import (
+from dwpose.src.qc_visual import (
     clip_windows,
     pick_sample_trials,
     plot_signals,
@@ -88,7 +88,7 @@ def test_render_clip_writes_frames(tmp_path):
     assert int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) == 30
 
 
-REAL_VIDEO = Path(__file__).resolve().parents[2] / "dataset" / "train" / "videos" / "PDFE02_1.mp4"
+REAL_VIDEO = Path(__file__).resolve().parents[3] / "dataset" / "train" / "videos" / "PDFE02_1.mp4"
 
 
 @pytest.mark.skipif(not REAL_VIDEO.exists(), reason="needs dataset/ video (H.264, inexact seeking)")

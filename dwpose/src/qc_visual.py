@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from dwpose_src.qc_metrics import leg_length_px  # inline-strip
+from dwpose.src.qc_metrics import leg_length_px  # inline-strip
 
 CLIP_SEC = 15.0
 EVENT_KEYS = ("spike", "lr_swap", "person_switch")
