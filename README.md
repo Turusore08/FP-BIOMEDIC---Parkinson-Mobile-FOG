@@ -17,12 +17,26 @@ Pipeline deteksi *Freezing of Gait* (FoG) ringan berbasis video smartphone mengg
 │   └── metrics.py                 # Filter pasca-prediksi & metrik evaluasi (ROC/PR/Macro-F1)
 ├── tests/
 │   └── test_mobilefog_core.py     # Unit test jalur path & metrik evaluasi
-├── notebooks/                     # Notebook eksperimen Kaggle (urutan pipeline)
+├── yolo_notebooks/                # Notebook Kaggle bagian YOLO (urutan pipeline)
 │   ├── 01_extract_yolo26_patientlock.ipynb   # Ekstraksi YOLO26n-pose + PatientLock (35 subjek / 71 video)
 │   ├── 02_extract_yolo26_clean32.ipynb       # Ekstraksi versi bersih (32 subjek / 66 video; buang 15,24,27)
 │   ├── 03_train_4models_loso_kaggle.ipynb    # Training 4 model (Fixed Split 16 run + LOSO)
 │   └── kaggle_render_demo/                   # Kernel Kaggle siap-push untuk render demo BBox + Denoised
+├── yolo_results/
+│   ├── metrics/                   # Ringkasan CSV hasil eksperimen YOLO (<20 KB, tracked di Git)
+│   │   ├── baseline_35subj_results_summary.csv
+│   │   ├── bbox_35subj_results_summary.csv
+│   │   ├── clean_32subj_results_summary.csv
+│   │   ├── clean_32subj_loso_oof_B_15hz.csv
+│   │   ├── clean_32subj_loso_per_subject_B_15hz.csv
+│   │   └── pose_coverage_raw_71videos.csv
+│   └── kaggle_run_patientlock35/  # Notebook run ekstraksi YOLO 35 subjek (results.zip gitignored)
+├── dwpose/                        # Bagian DWPose-m (ekstraksi, training, QC, ablation titik)
+│   ├── src/                       # Kode + tes; builder notebook (python dwpose/src/build_*.py)
+│   ├── notebooks/                 # Notebook Kaggle hasil generate (ekstraksi+QC, training 4 model, video review)
+│   └── output/                    # Notebook run, metrik, QC, ablation (artefak besar gitignored)
 ├── scripts/
+│   ├── audit_pose_coverage.py     # Audit coverage pose mentah -> yolo_results/metrics/
 │   ├── render_pose_demo_videos.py # Render overlay skeleton 17-keypoint & HUD FoG pada video uji
 │   └── slides/
 │       ├── build_slide_07.py      # Generator Slide 7 (Dampak Penghapusan Noise)
@@ -30,17 +44,11 @@ Pipeline deteksi *Freezing of Gait* (FoG) ringan berbasis video smartphone mengg
 ├── data/
 │   └── metadata/
 │       └── PDFEinfo.csv           # Metadata klinis & demografis subjek PDFE
-├── results/
-│   └── metrics/                   # Ringkasan CSV hasil eksperimen (<20 KB, tracked di Git)
-│       ├── baseline_35subj_results_summary.csv
-│       ├── bbox_35subj_results_summary.csv
-│       ├── clean_32subj_results_summary.csv
-│       ├── clean_32subj_loso_oof_B_15hz.csv
-│       └── clean_32subj_loso_per_subject_B_15hz.csv
 ├── docs/
-│   └── reports/
-│       └── PERBANDINGAN_OUTPUT_VS_BOUNDING_BOX.md  # Analisis komparatif 3 tahap eksperimen
-├── references/                    # Literatur & paper acuan PDF
+│   ├── reports/
+│   │   ├── PERBANDINGAN_OUTPUT_VS_BOUNDING_BOX.md  # Analisis komparatif 3 tahap eksperimen
+│   │   └── REVIEW PAPER & RENCANA FP KELOMPOK 4.pdf
+│   └── references/                # Literatur & paper acuan PDF
 └── outputs/                       # (Gitignored) artifak berat lokal tanpa spasi
     ├── pose_extraction/           # Pose mentah & skenario A/B/D
     ├── training/
@@ -88,7 +96,7 @@ Path dataset mentah dan folder output dapat diubah melalui environment variable 
 ---
 
 ## Peta Tahap Refactor Berikutnya
-Kode inti sudah dimulai di `src/mobilefog/`. Tahap berikutnya dapat memindahkan sel-sel notebook `01`–`03` ke modul teruji berikut:
+Kode inti sudah dimulai di `src/mobilefog/`. Tahap berikutnya dapat memindahkan sel-sel notebook `yolo_notebooks/01`–`03` ke modul teruji berikut:
 1. `src/mobilefog/pose/` — Ekstraksi `YOLO26n-pose` & isolasi `PatientLock-2Pass`.
 2. `src/mobilefog/preprocessing/` — Interpolasi, filter Hampel, Butterworth 9 Hz, & ekstraksi fitur FFT/kinematik `LB6`.
 3. `src/mobilefog/models/` — Definisi `LightweightSTGCN`, `PureBiMamba`, `HybridGCNBiMamba`, dan trainer `LightGBM`.

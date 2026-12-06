@@ -1,11 +1,11 @@
 """Generate Slide 8 & Slide 9 from REAL Mobile-FOG evaluation data (no placeholders).
 
 Reads directly from:
-  - results/metrics/baseline_35subj_results_summary.csv
-  - results/metrics/bbox_35subj_results_summary.csv
-  - results/metrics/clean_32subj_results_summary.csv
-  - results/metrics/clean_32subj_loso_oof_B_15hz.csv
-  - results/metrics/clean_32subj_loso_per_subject_B_15hz.csv
+  - yolo_results/metrics/baseline_35subj_results_summary.csv
+  - yolo_results/metrics/bbox_35subj_results_summary.csv
+  - yolo_results/metrics/clean_32subj_results_summary.csv
+  - yolo_results/metrics/clean_32subj_loso_oof_B_15hz.csv
+  - yolo_results/metrics/clean_32subj_loso_per_subject_B_15hz.csv
   - outputs/training/clean_32subj/mobilefog_training_results/loso_35fold_B_15hz/fold_*.npz
 
 Outputs written to outputs/slides/:

@@ -7,17 +7,17 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-# Tracked repository directories
+# Tracked repository directories (YOLO part: yolo_notebooks/, yolo_results/; DWPose part: dwpose/)
 DATA_DIR = REPO_ROOT / "data"
 METADATA_CSV = DATA_DIR / "metadata" / "PDFEinfo.csv"
 RAW_VIDEOS_DIR = Path(
     os.environ.get("MOBILEFOG_DATA_DIR", str(REPO_ROOT / "Data" / "Train Val Test"))
 )
-NOTEBOOKS_DIR = REPO_ROOT / "notebooks"
+NOTEBOOKS_DIR = REPO_ROOT / "yolo_notebooks"
 SCRIPTS_DIR = REPO_ROOT / "scripts"
-RESULTS_METRICS_DIR = REPO_ROOT / "results" / "metrics"
+RESULTS_METRICS_DIR = REPO_ROOT / "yolo_results" / "metrics"
 DOCS_DIR = REPO_ROOT / "docs"
-REFERENCES_DIR = REPO_ROOT / "references"
+REFERENCES_DIR = DOCS_DIR / "references"
 
 # Local gitignored artifacts & heavy outputs
 OUTPUTS_DIR = Path(
