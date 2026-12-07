@@ -1,0 +1,62 @@
+schema_version: 1.1.0
+exp_id: s1_rtmpose_m_lb4_clean_lightgbm
+patch_id: s1_rtmpose_m_lb4_clean_lightgbm.0
+parent_exp_id: p000_setup_modal_env
+stage: stage1
+status: completed
+created_at_utc: '2026-12-07T17:36:48.072267+00:00'
+updated_at_utc: '2026-12-07T18:16:54.881830+00:00'
+objective: LOSO benchmark on track=rtmpose_m_lb4, input=clean_causal, cohort=clean68,
+  model=lightgbm.
+changes_from_parent:
+- track=rtmpose_m_lb4, input=clean_causal, cohort=clean68, model=lightgbm
+dataset:
+  track: rtmpose_m_lb4
+  input_variant: clean_causal
+  cohort: clean68
+  n_windows: 8002
+  n_pos_windows: 1556
+  n_subjects: 33
+  dataset_manifest_sha256: d708dbe80a05a8f718de9c6a9b0622bff66159ae2fec4714b349c154570028e1
+model:
+  family: lightgbm
+  hardware: cpu
+  seed: 42
+  epochs: null
+progress:
+  total_folds: 33
+  completed_folds: 33
+  remaining_folds: 0
+  resumed_count: 33
+  elapsed_sec: 36.985
+metrics_headline:
+  clean68_window_pr_auc: 0.8098390317311077
+  clean68_window_roc_auc: 0.9109260580483941
+  clean68_window_f1: 0.7661341853035144
+  clean68_patient_pr_auc_mean: 0.6065553354463626
+  clean68_episode_f1: 0.5653702422145329
+patches:
+- patch_id: s1_rtmpose_m_lb4_clean_lightgbm.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:36:48.105702+00:00'
+  summary: LOSO benchmark on track=rtmpose_m_lb4, input=clean_causal, cohort=clean68,
+    model=lightgbm.
+  reason: Recorded training execution config.
+  changes:
+  - Run lightgbm on rtmpose_m_lb4 (clean_causal, clean68) folds=all
+  extra:
+    epochs: null
+    resume: true
+  updated_at_utc: '2026-12-07T18:16:26.961208+00:00'
+artifacts:
+  config: config.json
+  run_status: run_status.json
+  experiment_yaml: experiment.yaml
+  patch_history_yaml: patch_history.yaml
+  oof_parquet: oof_predictions.parquet
+  oof_csv: oof_predictions.csv
+  per_fold_metrics: per_fold_metrics.csv
+  metrics_summary: metrics_summary.json
+  folds_dir: folds/
+notes:
+- Evaluated 33/33 folds in 37.0s.

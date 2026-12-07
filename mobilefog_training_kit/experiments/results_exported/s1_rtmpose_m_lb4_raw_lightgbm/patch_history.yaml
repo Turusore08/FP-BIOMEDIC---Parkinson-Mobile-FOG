@@ -1,0 +1,15 @@
+exp_id: s1_rtmpose_m_lb4_raw_lightgbm
+patches:
+- patch_id: s1_rtmpose_m_lb4_raw_lightgbm.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:36:47.878099+00:00'
+  summary: LOSO benchmark on track=rtmpose_m_lb4, input=raw_mask, cohort=clean68,
+    model=lightgbm.
+  reason: Recorded training execution config.
+  changes:
+  - Run lightgbm on rtmpose_m_lb4 (raw_mask, clean68) folds=all
+  extra:
+    epochs: null
+    resume: true
+  updated_at_utc: '2026-12-07T18:16:27.649147+00:00'
+updated_at_utc: '2026-12-07T18:16:27.649147+00:00'

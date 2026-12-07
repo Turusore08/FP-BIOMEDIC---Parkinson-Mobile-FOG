@@ -87,6 +87,7 @@ def run_experiment(
     patience: int = 10,
     commit_every_epochs: int = 5,
     device: str = "auto",
+    sync_registry: bool = True,
     modal_vol: Any | None = None,
 ) -> dict[str, Any]:
     """Run LOSO training, aggregate 3-level metrics, and persist full resume/YAML artifacts."""
@@ -102,7 +103,7 @@ def run_experiment(
     all_subjects = sorted({int(x) for x in dataset.subject_id.tolist()})
     target_folds = _parse_folds(folds_arg, all_subjects)
 
-    store = ExperimentStore(runs_root, exp_id)
+    store = ExperimentStore(runs_root, exp_id, sync_registry=sync_registry)
     effective_patch = patch_id or f"{exp_id}.0"
     effective_obj = objective or (
         f"LOSO benchmark on track={track}, input={input_variant}, cohort={cohort}, model={model}."
@@ -218,7 +219,9 @@ def run_experiment(
         summary_rows=summary_rows,
     )
 
-    elapsed_total = time.monotonic() - t_start
+    elapsed_call = time.monotonic() - t_start
+    elapsed_folds = sum(float((store.load_fold_metrics(s) or {}).get("elapsed_sec", 0.0)) for s in all_subjects)
+    elapsed_total = max(elapsed_call, elapsed_folds)
     done_total = summary_dict["completed_folds"]
     final_status = "completed" if done_total == len(all_subjects) else "partial"
 

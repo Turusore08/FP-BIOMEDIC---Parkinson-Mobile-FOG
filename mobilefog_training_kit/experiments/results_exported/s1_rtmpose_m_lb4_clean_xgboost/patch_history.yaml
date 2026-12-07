@@ -1,0 +1,15 @@
+exp_id: s1_rtmpose_m_lb4_clean_xgboost
+patches:
+- patch_id: s1_rtmpose_m_lb4_clean_xgboost.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:36:50.382804+00:00'
+  summary: LOSO benchmark on track=rtmpose_m_lb4, input=clean_causal, cohort=clean68,
+    model=xgboost.
+  reason: Recorded training execution config.
+  changes:
+  - Run xgboost on rtmpose_m_lb4 (clean_causal, clean68) folds=all
+  extra:
+    epochs: null
+    resume: true
+  updated_at_utc: '2026-12-07T18:16:31.673080+00:00'
+updated_at_utc: '2026-12-07T18:16:31.673080+00:00'

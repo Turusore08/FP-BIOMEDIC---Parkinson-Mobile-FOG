@@ -325,6 +325,22 @@ def train_torch_loso(
     if model_name not in TORCH_MODELS:
         raise ValueError(f"Unsupported torch model {model_name!r}")
 
+    if resume:
+        all_done = True
+        for sid in folds:
+            dm = store.load_fold_metrics(sid)
+            if not (
+                store.is_fold_done(sid)
+                and dm is not None
+                and (bool(dm.get("finished_early", False)) or int(dm.get("epochs_completed", 0)) >= epochs)
+            ):
+                all_done = False
+                break
+        if all_done:
+            for sid in folds:
+                store.append_log(sid, f"RESUME_SKIP fold_{sid:02d} already done.")
+            return 0, len(folds)
+
     device = _resolve_device(device_pref)
     xy_all, v_all, vv_all = _compute_raw_channels(dataset)
     y_by_subject = {sid: int((dataset.y[dataset.subject_id == sid] == 1).sum()) for sid in all_subjects}

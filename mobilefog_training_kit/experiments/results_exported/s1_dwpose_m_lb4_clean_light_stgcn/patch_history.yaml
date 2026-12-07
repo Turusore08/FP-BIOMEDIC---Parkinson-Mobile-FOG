@@ -1,0 +1,15 @@
+exp_id: s1_dwpose_m_lb4_clean_light_stgcn
+patches:
+- patch_id: s1_dwpose_m_lb4_clean_light_stgcn.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:47:01.543524+00:00'
+  summary: LOSO benchmark on track=dwpose_m_lb4, input=clean_causal, cohort=clean68,
+    model=light_stgcn.
+  reason: Recorded training execution config.
+  changes:
+  - Run light_stgcn on dwpose_m_lb4 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 30
+    resume: true
+  updated_at_utc: '2026-12-07T18:16:31.008936+00:00'
+updated_at_utc: '2026-12-07T18:16:31.008936+00:00'

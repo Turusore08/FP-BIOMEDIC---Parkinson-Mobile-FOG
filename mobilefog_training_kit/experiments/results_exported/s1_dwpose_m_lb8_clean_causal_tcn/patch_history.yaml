@@ -1,0 +1,15 @@
+exp_id: s1_dwpose_m_lb8_clean_causal_tcn
+patches:
+- patch_id: s1_dwpose_m_lb8_clean_causal_tcn.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:47:57.709518+00:00'
+  summary: LOSO benchmark on track=dwpose_m_lb8, input=clean_causal, cohort=clean68,
+    model=causal_tcn.
+  reason: Recorded training execution config.
+  changes:
+  - Run causal_tcn on dwpose_m_lb8 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 30
+    resume: true
+  updated_at_utc: '2026-12-07T18:16:55.917499+00:00'
+updated_at_utc: '2026-12-07T18:16:55.917499+00:00'

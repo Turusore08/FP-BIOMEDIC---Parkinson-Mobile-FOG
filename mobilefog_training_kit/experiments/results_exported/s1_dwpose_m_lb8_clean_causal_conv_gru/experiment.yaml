@@ -1,0 +1,62 @@
+schema_version: 1.1.0
+exp_id: s1_dwpose_m_lb8_clean_causal_conv_gru
+patch_id: s1_dwpose_m_lb8_clean_causal_conv_gru.0
+parent_exp_id: p000_setup_modal_env
+stage: stage1
+status: completed
+created_at_utc: '2026-12-07T17:57:13.449954+00:00'
+updated_at_utc: '2026-12-07T18:17:40.462895+00:00'
+objective: LOSO benchmark on track=dwpose_m_lb8, input=clean_causal, cohort=clean68,
+  model=causal_conv_gru.
+changes_from_parent:
+- track=dwpose_m_lb8, input=clean_causal, cohort=clean68, model=causal_conv_gru
+dataset:
+  track: dwpose_m_lb8
+  input_variant: clean_causal
+  cohort: clean68
+  n_windows: 8002
+  n_pos_windows: 1556
+  n_subjects: 33
+  dataset_manifest_sha256: d708dbe80a05a8f718de9c6a9b0622bff66159ae2fec4714b349c154570028e1
+model:
+  family: causal_conv_gru
+  hardware: cuda
+  seed: 42
+  epochs: 30
+progress:
+  total_folds: 33
+  completed_folds: 33
+  remaining_folds: 0
+  resumed_count: 33
+  elapsed_sec: 472.559
+metrics_headline:
+  clean68_window_pr_auc: 0.7841764192670764
+  clean68_window_roc_auc: 0.9056532139259356
+  clean68_window_f1: 0.6512187782124587
+  clean68_patient_pr_auc_mean: 0.5462412861748597
+  clean68_episode_f1: 0.5263206910199996
+patches:
+- patch_id: s1_dwpose_m_lb8_clean_causal_conv_gru.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:57:13.452956+00:00'
+  summary: LOSO benchmark on track=dwpose_m_lb8, input=clean_causal, cohort=clean68,
+    model=causal_conv_gru.
+  reason: Recorded training execution config.
+  changes:
+  - Run causal_conv_gru on dwpose_m_lb8 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 30
+    resume: true
+  updated_at_utc: '2026-12-07T18:17:12.175300+00:00'
+artifacts:
+  config: config.json
+  run_status: run_status.json
+  experiment_yaml: experiment.yaml
+  patch_history_yaml: patch_history.yaml
+  oof_parquet: oof_predictions.parquet
+  oof_csv: oof_predictions.csv
+  per_fold_metrics: per_fold_metrics.csv
+  metrics_summary: metrics_summary.json
+  folds_dir: folds/
+notes:
+- Evaluated 33/33 folds in 472.6s.

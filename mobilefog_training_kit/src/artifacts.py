@@ -68,7 +68,7 @@ def atomic_write_csv(
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     if fieldnames is None:
-        fieldnames = list(rows[0].keys()) if rows else []
+        fieldnames = list(dict.fromkeys(k for r in rows for k in r.keys())) if rows else []
     tmp = _tmp_path(target)
     try:
         with tmp.open("w", encoding="utf-8", newline="") as handle:
@@ -193,9 +193,10 @@ def commit_volume(vol: Any | None) -> None:
 class ExperimentStore:
     """Directory manager for reproducible, resume-safe LOSO experiment outputs."""
 
-    def __init__(self, runs_root: str | Path, exp_id: str) -> None:
+    def __init__(self, runs_root: str | Path, exp_id: str, *, sync_registry: bool = True) -> None:
         self.runs_root = Path(runs_root)
         self.exp_id = exp_id
+        self.sync_registry = sync_registry
         self.exp_dir = self.runs_root / exp_id
         self.folds_dir = self.exp_dir / "folds"
         self.exp_dir.mkdir(parents=True, exist_ok=True)
@@ -394,6 +395,8 @@ class ExperimentStore:
 
     def sync_registry_entry(self, doc: dict[str, Any]) -> Path:
         """Upsert compact experiment summary in runs_root/experiments_registry.yaml."""
+        if not self.sync_registry:
+            return self.registry_yaml_path
         now = utc_now_iso()
         registry = read_yaml(
             self.registry_yaml_path,
@@ -598,3 +601,83 @@ class ExperimentStore:
             self.sync_registry_entry(doc)
 
         return patch_path
+
+
+def rebuild_experiments_registry(runs_root: str | Path) -> tuple[Path, Path, list[dict[str, Any]]]:
+    """Scan runs_root/*/experiment.yaml & metrics_summary.csv to rebuild registry & leaderboard safely."""
+    root = Path(runs_root)
+    root.mkdir(parents=True, exist_ok=True)
+    now = utc_now_iso()
+
+    exp_dirs = sorted(
+        (
+            p
+            for p in root.iterdir()
+            if p.is_dir() and not p.name.startswith("_") and (p / "experiment.yaml").is_file()
+        ),
+        key=lambda p: (0 if p.name == "p000_setup_modal_env" else 1, p.name),
+    )
+
+    entries: list[dict[str, Any]] = []
+    leaderboard_rows: list[dict[str, Any]] = []
+
+    for exp_dir in exp_dirs:
+        doc = read_yaml(exp_dir / "experiment.yaml", default={}) or {}
+        exp_id = str(doc.get("exp_id") or exp_dir.name)
+        entries.append(
+            {
+                "exp_id": exp_id,
+                "patch_id": doc.get("patch_id"),
+                "parent_exp_id": doc.get("parent_exp_id"),
+                "stage": doc.get("stage"),
+                "status": doc.get("status"),
+                "created_at_utc": doc.get("created_at_utc"),
+                "updated_at_utc": doc.get("updated_at_utc", now),
+                "changes_from_parent": list(doc.get("changes_from_parent") or []),
+                "progress": dict(doc.get("progress") or {}),
+                "metrics_headline": dict(doc.get("metrics_headline") or {}),
+                "yaml_file": f"{exp_id}/experiment.yaml",
+            }
+        )
+
+        ms_csv = exp_dir / "metrics_summary.csv"
+        if ms_csv.is_file():
+            ds = dict(doc.get("dataset") or {})
+            mdl = dict(doc.get("model") or {})
+            prog = dict(doc.get("progress") or {})
+            with ms_csv.open("r", encoding="utf-8", newline="") as f:
+                for mrow in csv.DictReader(f):
+                    joined: dict[str, Any] = {
+                        "exp_id": exp_id,
+                        "stage": doc.get("stage"),
+                        "status": doc.get("status"),
+                        "track": ds.get("track"),
+                        "input_variant": ds.get("input_variant"),
+                        "cohort_trained": ds.get("cohort"),
+                        "model": mdl.get("family"),
+                        "seed": mdl.get("seed"),
+                        "completed_folds": prog.get("completed_folds"),
+                        "total_folds": prog.get("total_folds"),
+                        "elapsed_sec": prog.get("elapsed_sec"),
+                    }
+                    joined.update(mrow)
+                    leaderboard_rows.append(joined)
+
+    registry_payload = {
+        "schema_version": "1.1.0",
+        "updated_at_utc": now,
+        "experiments": entries,
+    }
+    reg_path = atomic_write_yaml(root / "experiments_registry.yaml", registry_payload)
+
+    def _sort_key(row: dict[str, Any]) -> tuple[int, float]:
+        is_clean = 0 if str(row.get("cohort")) == "clean68" else 1
+        try:
+            pr = -float(row.get("window_pr_auc") or -1.0)
+        except (TypeError, ValueError):
+            pr = 1.0
+        return (is_clean, pr)
+
+    leaderboard_rows.sort(key=_sort_key)
+    lb_path = atomic_write_csv(root / "leaderboard_summary.csv", leaderboard_rows)
+    return reg_path, lb_path, leaderboard_rows

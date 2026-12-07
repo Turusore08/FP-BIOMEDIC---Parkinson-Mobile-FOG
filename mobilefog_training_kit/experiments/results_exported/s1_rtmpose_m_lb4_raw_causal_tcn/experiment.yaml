@@ -1,0 +1,62 @@
+schema_version: 1.1.0
+exp_id: s1_rtmpose_m_lb4_raw_causal_tcn
+patch_id: s1_rtmpose_m_lb4_raw_causal_tcn.0
+parent_exp_id: p000_setup_modal_env
+stage: stage1
+status: completed
+created_at_utc: '2026-12-07T17:36:49.397221+00:00'
+updated_at_utc: '2026-12-07T18:16:56.111979+00:00'
+objective: LOSO benchmark on track=rtmpose_m_lb4, input=raw_mask, cohort=clean68,
+  model=causal_tcn.
+changes_from_parent:
+- track=rtmpose_m_lb4, input=raw_mask, cohort=clean68, model=causal_tcn
+dataset:
+  track: rtmpose_m_lb4
+  input_variant: raw_mask
+  cohort: clean68
+  n_windows: 8002
+  n_pos_windows: 1556
+  n_subjects: 33
+  dataset_manifest_sha256: d708dbe80a05a8f718de9c6a9b0622bff66159ae2fec4714b349c154570028e1
+model:
+  family: causal_tcn
+  hardware: cuda
+  seed: 42
+  epochs: 30
+progress:
+  total_folds: 33
+  completed_folds: 33
+  remaining_folds: 0
+  resumed_count: 33
+  elapsed_sec: 562.323
+metrics_headline:
+  clean68_window_pr_auc: 0.7625026359316612
+  clean68_window_roc_auc: 0.9015024063866155
+  clean68_window_f1: 0.6338830584707646
+  clean68_patient_pr_auc_mean: 0.5586982141947741
+  clean68_episode_f1: 0.47743385432628455
+patches:
+- patch_id: s1_rtmpose_m_lb4_raw_causal_tcn.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:36:49.424956+00:00'
+  summary: LOSO benchmark on track=rtmpose_m_lb4, input=raw_mask, cohort=clean68,
+    model=causal_tcn.
+  reason: Recorded training execution config.
+  changes:
+  - Run causal_tcn on rtmpose_m_lb4 (raw_mask, clean68) folds=all
+  extra:
+    epochs: 30
+    resume: true
+  updated_at_utc: '2026-12-07T18:16:30.698207+00:00'
+artifacts:
+  config: config.json
+  run_status: run_status.json
+  experiment_yaml: experiment.yaml
+  patch_history_yaml: patch_history.yaml
+  oof_parquet: oof_predictions.parquet
+  oof_csv: oof_predictions.csv
+  per_fold_metrics: per_fold_metrics.csv
+  metrics_summary: metrics_summary.json
+  folds_dir: folds/
+notes:
+- Evaluated 33/33 folds in 562.3s.

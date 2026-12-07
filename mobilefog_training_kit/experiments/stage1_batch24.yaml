@@ -1,0 +1,118 @@
+schema_version: "1.1.0"
+stage: "stage1"
+description: >
+  24-run Stage 1 LOSO benchmark (clean68: 68 videos, 33 subjects) across all 6 pose tracks
+  and all 7 implemented classifier families (logreg, lightgbm, xgboost, catboost, causal_tcn,
+  light_stgcn, causal_conv_gru).
+
+defaults:
+  cohort: "clean68"
+  seed: 42
+  folds: "all"
+  epochs: 30
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 10
+  commit_every_epochs: 5
+
+runs:
+  # === 12 CPU Tabular Runs ===
+  - exp_id: s1_rtmpose_m_lb4_clean_logreg
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: logreg
+  - exp_id: s1_rtmpose_m_lb4_raw_logreg
+    track: rtmpose_m_lb4
+    input_variant: raw_mask
+    model: logreg
+  - exp_id: s1_rtmpose_m_lb4_clean_lightgbm
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: lightgbm
+  - exp_id: s1_rtmpose_m_lb4_raw_lightgbm
+    track: rtmpose_m_lb4
+    input_variant: raw_mask
+    model: lightgbm
+  - exp_id: s1_rtmpose_m_lb4_clean_xgboost
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: xgboost
+  - exp_id: s1_rtmpose_m_lb4_clean_catboost
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: catboost
+  - exp_id: s1_dwpose_m_lb4_clean_lightgbm
+    track: dwpose_m_lb4
+    input_variant: clean_causal
+    model: lightgbm
+  - exp_id: s1_dwpose_m_lb8_clean_lightgbm
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: lightgbm
+  - exp_id: s1_dwpose_m_lb8_raw_lightgbm
+    track: dwpose_m_lb8
+    input_variant: raw_mask
+    model: lightgbm
+  - exp_id: s1_rtmpose_tiny_lb4_clean_lightgbm
+    track: rtmpose_tiny_lb4
+    input_variant: clean_causal
+    model: lightgbm
+  - exp_id: s1_pmpose_s_lb4_clean_lightgbm
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: lightgbm
+  - exp_id: s1_yolo26n_lb4_clean_lightgbm
+    track: yolo26n_lb4
+    input_variant: clean_causal
+    model: lightgbm
+
+  # === 12 GPU T4 Deep Learning Runs ===
+  - exp_id: s1_rtmpose_m_lb4_clean_causal_tcn
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: causal_tcn
+  - exp_id: s1_rtmpose_m_lb4_raw_causal_tcn
+    track: rtmpose_m_lb4
+    input_variant: raw_mask
+    model: causal_tcn
+  - exp_id: s1_rtmpose_m_lb4_clean_light_stgcn
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: light_stgcn
+  - exp_id: s1_rtmpose_m_lb4_clean_causal_conv_gru
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: causal_conv_gru
+  - exp_id: s1_dwpose_m_lb4_clean_causal_tcn
+    track: dwpose_m_lb4
+    input_variant: clean_causal
+    model: causal_tcn
+  - exp_id: s1_dwpose_m_lb4_clean_light_stgcn
+    track: dwpose_m_lb4
+    input_variant: clean_causal
+    model: light_stgcn
+  - exp_id: s1_dwpose_m_lb8_clean_causal_tcn
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: causal_tcn
+  - exp_id: s1_dwpose_m_lb8_clean_light_stgcn
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: light_stgcn
+  - exp_id: s1_dwpose_m_lb8_clean_causal_conv_gru
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: causal_conv_gru
+  - exp_id: s1_rtmpose_tiny_lb4_clean_causal_tcn
+    track: rtmpose_tiny_lb4
+    input_variant: clean_causal
+    model: causal_tcn
+  - exp_id: s1_pmpose_s_lb4_clean_causal_tcn
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: causal_tcn
+  - exp_id: s1_yolo26n_lb4_clean_causal_tcn
+    track: yolo26n_lb4
+    input_variant: clean_causal
+    model: causal_tcn

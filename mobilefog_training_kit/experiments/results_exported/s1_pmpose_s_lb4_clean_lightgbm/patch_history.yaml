@@ -1,0 +1,15 @@
+exp_id: s1_pmpose_s_lb4_clean_lightgbm
+patches:
+- patch_id: s1_pmpose_s_lb4_clean_lightgbm.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:39:30.897267+00:00'
+  summary: LOSO benchmark on track=pmpose_s_lb4, input=clean_causal, cohort=clean68,
+    model=lightgbm.
+  reason: Recorded training execution config.
+  changes:
+  - Run lightgbm on pmpose_s_lb4 (clean_causal, clean68) folds=all
+  extra:
+    epochs: null
+    resume: true
+  updated_at_utc: '2026-12-07T18:17:10.965227+00:00'
+updated_at_utc: '2026-12-07T18:17:10.965227+00:00'

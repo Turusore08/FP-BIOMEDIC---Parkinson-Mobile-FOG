@@ -1,0 +1,15 @@
+exp_id: s1_dwpose_m_lb8_clean_causal_conv_gru
+patches:
+- patch_id: s1_dwpose_m_lb8_clean_causal_conv_gru.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-07T17:57:13.452956+00:00'
+  summary: LOSO benchmark on track=dwpose_m_lb8, input=clean_causal, cohort=clean68,
+    model=causal_conv_gru.
+  reason: Recorded training execution config.
+  changes:
+  - Run causal_conv_gru on dwpose_m_lb8 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 30
+    resume: true
+  updated_at_utc: '2026-12-07T18:17:12.175300+00:00'
+updated_at_utc: '2026-12-07T18:17:12.175300+00:00'

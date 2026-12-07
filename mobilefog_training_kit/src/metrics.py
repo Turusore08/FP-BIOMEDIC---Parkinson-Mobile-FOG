@@ -107,6 +107,7 @@ def compute_patient_metrics(df_oof: pd.DataFrame, n_bootstrap: int = 1000, seed:
     for sid, g in df_oof.groupby("subject_id", sort=True):
         wm = compute_window_metrics(g["y_true"].to_numpy(), g["y_prob"].to_numpy(), g["y_pred"].to_numpy())
         has_both = wm["n_pos"] > 0 and wm["n_neg"] > 0
+        far = (1.0 - wm["specificity"]) if wm["specificity"] is not None else None
         row = {
             "subject_id": int(sid),
             "in_clean68": bool(g["in_clean68"].all()) if "in_clean68" in g else True,
@@ -114,12 +115,12 @@ def compute_patient_metrics(df_oof: pd.DataFrame, n_bootstrap: int = 1000, seed:
             "two_class_evaluable": bool(has_both),
             "chosen_threshold": float(g["chosen_threshold"].iloc[0]) if "chosen_threshold" in g else 0.5,
             **wm,
+            "false_alarm_rate": float(far) if far is not None else None,
         }
         all_subject_rows.append(row)
         if has_both:
             two_class_rows.append(row)
         elif wm["n_pos"] == 0 and wm["n_neg"] > 0:
-            row["false_alarm_rate"] = float(1.0 - (wm["specificity"] or 0.0))
             fog_free_rows.append(row)
 
     summary = {

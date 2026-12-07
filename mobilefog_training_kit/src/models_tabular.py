@@ -194,6 +194,11 @@ def train_tabular_loso(
     if model_name not in TABULAR_MODELS:
         raise ValueError(f"Unsupported tabular model {model_name!r}; expected one of {TABULAR_MODELS}")
 
+    if resume and all(store.is_fold_done(sid) for sid in folds):
+        for sid in folds:
+            store.append_log(sid, f"RESUME_SKIP fold_{sid:02d} already complete.")
+        return 0, len(folds)
+
     X_all, feature_names = extract_tabular_features(dataset)
     y_by_subject = {sid: int((dataset.y[dataset.subject_id == sid] == 1).sum()) for sid in all_subjects}
     resumed_skips = 0
