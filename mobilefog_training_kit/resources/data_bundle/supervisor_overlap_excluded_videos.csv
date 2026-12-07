@@ -1,0 +1,4 @@
+trial,subject_id,split,reason,cohort_action,notes
+PDFE15_1,15,train,supervisor_overlap,exclude_from_clean68,Pasien 15 hanya memiliki 1 video sehingga tidak masuk kohort clean 33 subjek (68 video)
+PDFE24_1,24,test,supervisor_overlap,exclude_from_clean68,Pasien 24 hanya memiliki 1 video sehingga tidak masuk kohort clean 33 subjek (68 video)
+PDFE27_3,27,val,supervisor_overlap,exclude_from_clean68,Hanya video ke-3 yang di-drop; PDFE27_1 dan PDFE27_2 tetap dipertahankan pada kohort clean 33 subjek (68 video)

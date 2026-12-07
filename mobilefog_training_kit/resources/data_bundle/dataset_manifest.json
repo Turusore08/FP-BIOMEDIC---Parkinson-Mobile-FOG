@@ -1,0 +1,210 @@
+{
+  "bundle_version": "1.0.0",
+  "created_at_utc": "2026-12-07T12:18:00.620635+00:00",
+  "window_spec": {
+    "sample_rate_hz": 30,
+    "window_sec": 2,
+    "stride_sec": 1,
+    "window_frames": 60,
+    "stride_frames": 30,
+    "gap_limit_frames": 6,
+    "zero_fill": false
+  },
+  "normalization": {
+    "type": "hip_free_patientlock_bbox_bottom_center",
+    "anchor": "((x1 + x2) / 2, y2) with ffill/bfill on undetected frames",
+    "scale": "per_trial_median_positive_bbox_height_px"
+  },
+  "causal_cleaning": {
+    "spike_lookback_frames": 6,
+    "spike_min_prior": 3,
+    "spike_mad_multiplier": 5.1891,
+    "spike_floor_norm": 0.08,
+    "max_consec_spike_reject": 2,
+    "max_micro_gap_frames": 3,
+    "lowpass_smoothing": false
+  },
+  "cohorts": {
+    "full71": {
+      "videos": 71,
+      "subjects": 35,
+      "total_frames": 255885,
+      "windows": 8356,
+      "fog_windows": 1589,
+      "episodes": 173
+    },
+    "clean68": {
+      "videos": 68,
+      "subjects": 33,
+      "excluded_videos": [
+        "PDFE15_1",
+        "PDFE24_1",
+        "PDFE27_3"
+      ],
+      "retained_from_subj27": [
+        "PDFE27_1",
+        "PDFE27_2"
+      ],
+      "total_frames": 245069,
+      "windows": 8002,
+      "fog_windows": 1556,
+      "episodes": 163
+    }
+  },
+  "tracks": {
+    "rtmpose_m_lb4": {
+      "display_name": "RTMPose-M",
+      "subset": "LB4",
+      "n_joints": 4,
+      "joint_names": [
+        "L_Knee",
+        "R_Knee",
+        "L_Ankle",
+        "R_Ankle"
+      ],
+      "raw_complete_coverage_pct": 99.87533462297516,
+      "clean_complete_coverage_pct": 99.89448385016708,
+      "usable_fog_windows_pct": 99.55947136563877,
+      "window_count": 8356,
+      "fog_windows": 1589,
+      "spike_rejected_joint_frames": 17414,
+      "imputed_joint_frames": 17471
+    },
+    "rtmpose_tiny_lb4": {
+      "display_name": "RTMPose-Tiny",
+      "subset": "LB4",
+      "n_joints": 4,
+      "joint_names": [
+        "L_Knee",
+        "R_Knee",
+        "L_Ankle",
+        "R_Ankle"
+      ],
+      "raw_complete_coverage_pct": 99.16759481798464,
+      "clean_complete_coverage_pct": 99.28561658557555,
+      "usable_fog_windows_pct": 95.65764631843928,
+      "window_count": 8356,
+      "fog_windows": 1589,
+      "spike_rejected_joint_frames": 25858,
+      "imputed_joint_frames": 26360
+    },
+    "dwpose_m_lb4": {
+      "display_name": "DWPose-m",
+      "subset": "LB4",
+      "n_joints": 4,
+      "joint_names": [
+        "L_Knee",
+        "R_Knee",
+        "L_Ankle",
+        "R_Ankle"
+      ],
+      "raw_complete_coverage_pct": 99.73386482208805,
+      "clean_complete_coverage_pct": 99.80381812142173,
+      "usable_fog_windows_pct": 98.99307740717433,
+      "window_count": 8356,
+      "fog_windows": 1589,
+      "spike_rejected_joint_frames": 23091,
+      "imputed_joint_frames": 23365
+    },
+    "dwpose_m_lb8": {
+      "display_name": "DWPose-m",
+      "subset": "LB8",
+      "n_joints": 8,
+      "joint_names": [
+        "L_Knee",
+        "R_Knee",
+        "L_Ankle",
+        "R_Ankle",
+        "L_BigToe",
+        "R_BigToe",
+        "L_Heel",
+        "R_Heel"
+      ],
+      "raw_complete_coverage_pct": 99.38019031987025,
+      "clean_complete_coverage_pct": 99.56972858901459,
+      "usable_fog_windows_pct": 98.17495280050346,
+      "window_count": 8356,
+      "fog_windows": 1589,
+      "spike_rejected_joint_frames": 50342,
+      "imputed_joint_frames": 51021
+    },
+    "pmpose_s_lb4": {
+      "display_name": "PMPose-S",
+      "subset": "LB4",
+      "n_joints": 4,
+      "joint_names": [
+        "L_Knee",
+        "R_Knee",
+        "L_Ankle",
+        "R_Ankle"
+      ],
+      "raw_complete_coverage_pct": 97.05727182132598,
+      "clean_complete_coverage_pct": 97.64230025206636,
+      "usable_fog_windows_pct": 92.63687853996224,
+      "window_count": 8356,
+      "fog_windows": 1589,
+      "spike_rejected_joint_frames": 14727,
+      "imputed_joint_frames": 16736
+    },
+    "yolo26n_lb4": {
+      "display_name": "YOLO26n-Turusore",
+      "subset": "LB4",
+      "n_joints": 4,
+      "joint_names": [
+        "L_Knee",
+        "R_Knee",
+        "L_Ankle",
+        "R_Ankle"
+      ],
+      "raw_complete_coverage_pct": 99.42278758035836,
+      "clean_complete_coverage_pct": 99.56972858901459,
+      "usable_fog_windows_pct": 95.97230962869729,
+      "window_count": 8356,
+      "fog_windows": 1589,
+      "spike_rejected_joint_frames": 26367,
+      "imputed_joint_frames": 27006
+    }
+  },
+  "files": {
+    "loso_35fold_patient_index.csv": {
+      "size_bytes": 7452,
+      "sha256": "4dbcfc41e2454358661227aedda2b2242efff5f475c4fb664332e8ae1421456e"
+    },
+    "shared_trials.npz": {
+      "size_bytes": 3489570,
+      "sha256": "f9b394aa7666cbc9fe395b4402923130fe98c61b615af0a5c77965a81c93fde4"
+    },
+    "supervisor_overlap_excluded_videos.csv": {
+      "size_bytes": 509,
+      "sha256": "54080b2af6f733f5c0413b454d69941913c3b1afe5fc407eb2cfe83389255ff7"
+    },
+    "tracks/dwpose_m_lb4.npz": {
+      "size_bytes": 18355430,
+      "sha256": "b0a1e3fddd04a7ea6cb5076dadf979d723cc5dc7c84626be1d7d4820bf4589fa"
+    },
+    "tracks/dwpose_m_lb8.npz": {
+      "size_bytes": 36592985,
+      "sha256": "c086dba1ad8a7b1c69e6a025661f227a1187820210135e735bf86dce8f60ad64"
+    },
+    "tracks/pmpose_s_lb4.npz": {
+      "size_bytes": 18169329,
+      "sha256": "c839555bfab3e22110f82cc0ce0d93decf093ceb78ad5b99ecceef61707d8f33"
+    },
+    "tracks/rtmpose_m_lb4.npz": {
+      "size_bytes": 18210082,
+      "sha256": "894aefa6e0cb5d30e8ef11c97bb4ea28257ac266257bd1093f184a9c83a3ce36"
+    },
+    "tracks/rtmpose_tiny_lb4.npz": {
+      "size_bytes": 18245338,
+      "sha256": "d2b5d16407021b445fcf7a48dfbff9302f2c624ad7e0eca9aa354f643878e33c"
+    },
+    "tracks/yolo26n_lb4.npz": {
+      "size_bytes": 18114812,
+      "sha256": "f791977ee98737dc24394a6a8143ae4c875ea4068c183dac3931bf6f8aab1912"
+    },
+    "trials_manifest.csv": {
+      "size_bytes": 5546,
+      "sha256": "4618055eda4dd32ada4d7012127eafa85de8f13a86687589d92bb8dab575a234"
+    }
+  }
+}

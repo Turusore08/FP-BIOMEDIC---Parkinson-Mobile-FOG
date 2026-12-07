@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1.0",
+  "volume_name": "mobilefog-classifier-vol",
+  "modal_profile": "workspaceFAH",
+  "mount_path": "/vol",
+  "layout": {
+    "/vol/data/": "Frozen 71-trial 30Hz pose dataset bundle, shared_trials.npz, tracks/*.npz, manifests",
+    "/vol/resources/": {
+      "artifacts_schema.json": "Volume & artifact layout schema contract",
+      "TEMPLATE_experiment.yaml": "Standard YAML template for per-experiment & patch documentation",
+      "000_setup_modal_env.yaml": "Baseline setup YAML documenting dataset packaging and Modal image readiness",
+      "registry.yaml": "Local baseline registry snapshot synced as resource reference"
+    },
+    "/vol/runs/": {
+      "experiments_registry.yaml": "Master chronological registry tracking exp_id, patch_id, parent_exp_id, stage, status, diffs, fold progress, and headline metrics across all experiments",
+      "<exp_id>/": {
+        "experiment.yaml": "Human/diffable YAML documentation for this experiment/patch, diffs vs parent, progress, metrics_headline, and embedded patches log",
+        "patch_history.yaml": "Detailed chronological patch/bugfix/refinement history for <exp_id>",
+        "config.json": "Frozen hyperparameters, data manifest hash, random seed, package versions",
+        "run_status.json": "Live progress summary across 35 LOSO folds (completed/pending/failed)",
+        "oof_predictions.parquet": "Concatenated out-of-fold window predictions across completed folds",
+        "oof_predictions.csv": "CSV mirror of concatenated out-of-fold predictions",
+        "per_fold_metrics.csv": "Per-subject LOSO metrics for all completed folds",
+        "metrics_summary.json": "3-level metrics (window OOF, per-patient mean±std+CI, episode F1/latency/FA) for clean68 & full71",
+        "metrics_summary.csv": "Flat CSV summary table for reporting",
+        "folds/fold_<sid:02d>/": {
+          "checkpoint_last.pt": "Full resume state (model, optimizer, scheduler, epoch, best_metric, rng_state)",
+          "model_best.pt": "Best PyTorch weights on inner validation (for neural models)",
+          "model_best.joblib": "Trained tabular model artifact (for sklearn/GBDT models)",
+          "preprocess_state.joblib": "Fold-local scaler / imputer / feature selector (fit on train subjects only)",
+          "epoch_loss_log.csv": "Per-epoch training/validation loss and metric history",
+          "train.log": "Timestamped fold training log",
+          "val_oof_preds.npz": "Inner-validation predictions and calibrated threshold",
+          "test_preds.npz": "Held-out test subject window & frame predictions",
+          "fold_metrics.json": "Atomic DONE marker + fold evaluation summary"
+        }
+      }
+    }
+  }
+}

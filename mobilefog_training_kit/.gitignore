@@ -1,0 +1,16 @@
+# Training runs, checkpoints, and heavy binary artifacts (keep lightweight YAML/CSV summaries only)
+runs/
+**/runs/
+_kit_smoke*/
+*.pt
+*.pth
+*.joblib
+*.parquet
+*.tmp.*
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

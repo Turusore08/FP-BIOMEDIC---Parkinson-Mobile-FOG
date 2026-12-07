@@ -1,0 +1,72 @@
+# Standard YAML Documentation Template for MobileFoG Experiments & Patches
+# Copy or auto-generate via ExperimentStore.init_experiment_yaml() inside /vol/runs/<exp_id>/experiment.yaml
+schema_version: "1.1.0"
+exp_id: "p001_example_exp"
+patch_id: "p001.0_initial"
+parent_exp_id: "p000_setup_modal_env"
+stage: "stage1" # setup | stage1 | stage2 | ablation
+status: "planned" # planned | running | paused | completed | failed
+created_at_utc: "2026-12-07T00:00:00+00:00"
+updated_at_utc: "2026-12-07T00:00:00+00:00"
+
+objective: >
+  Short description of the hypothesis, pose tracker subset, input condition (raw_mask vs clean_causal),
+  and classifier configuration tested in this run.
+
+changes_from_parent:
+  - "Baseline or exact delta vs parent_exp_id (e.g., features, loss, class weights, threshold rule)."
+
+dataset:
+  bundle_version: "1.0.0"
+  tracks:
+    - "rtmpose_m_lb4"
+  input_variant: "raw_mask" # raw_mask | clean_causal
+  cohorts_reported:
+    - "clean68"
+    - "full71"
+  sample_rate_hz: 30
+  window_sec: 2
+  stride_sec: 1
+  zero_fill: false
+
+model:
+  family: "lightgbm" # logreg | lightgbm | xgboost | catboost | tcn | stgcn | ...
+  hardware: "cpu" # cpu | T4 | A10G | L4
+  hyperparameters: {}
+
+progress:
+  total_folds: 35
+  completed_folds: 0
+  remaining_folds: 35
+  resumed_count: 0
+  elapsed_sec: null
+
+metrics_headline:
+  clean68_window_pr_auc: null
+  clean68_patient_pr_auc_mean: null
+  clean68_episode_f1: null
+  full71_window_pr_auc: null
+  full71_episode_f1: null
+
+patches:
+  - patch_id: "p001.0_initial"
+    parent_patch: null
+    recorded_at_utc: "2026-12-07T00:00:00+00:00"
+    summary: "Initial experiment run definition."
+    reason: "Establish baseline under 30Hz 2s/1s LOSO protocol."
+    changes:
+      - "Initial setup."
+
+artifacts:
+  config: "config.json"
+  run_status: "run_status.json"
+  experiment_yaml: "experiment.yaml"
+  patch_history_yaml: "patch_history.yaml"
+  oof_parquet: "oof_predictions.parquet"
+  oof_csv: "oof_predictions.csv"
+  per_fold_metrics: "per_fold_metrics.csv"
+  metrics_summary: "metrics_summary.json"
+  folds_dir: "folds/"
+
+notes:
+  - "Any observation, failure mode, or next-step action."

@@ -1,0 +1,27 @@
+schema_version: "1.1.0"
+updated_at_utc: "2026-12-07T14:15:00+00:00"
+experiments:
+  - exp_id: "p000_setup_modal_env"
+    patch_id: "p000.1_yaml_tracking"
+    parent_exp_id: null
+    stage: "setup"
+    status: "completed"
+    created_at_utc: "2026-12-07T12:18:00.620635+00:00"
+    updated_at_utc: "2026-12-07T14:15:00+00:00"
+    changes_from_parent:
+      - "Initial setup baseline for Modal classifier benchmark."
+      - "Added structured YAML experiment/patch documentation (p000.1_yaml_tracking)."
+    progress:
+      total_folds: 0
+      completed_folds: 0
+      remaining_folds: 0
+      resumed_count: 0
+      elapsed_sec: 24.0
+    metrics_headline:
+      sha256_verified: true
+      verified_file_count: 10
+      cuda_available: true
+      gpu_name: "Tesla T4"
+      checkpoint_roundtrip_ok: true
+      yaml_tracking_ok: true
+    yaml_file: "000_setup_modal_env.yaml"

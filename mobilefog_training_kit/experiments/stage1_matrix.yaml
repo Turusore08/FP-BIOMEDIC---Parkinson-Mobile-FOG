@@ -1,0 +1,182 @@
+schema_version: "1.1.0"
+stage: "stage1"
+description: >
+  Stage 1 Fast Representative Benchmark Matrix (6 shortlisted pose tracks x 2 input conditions x 4 fast models).
+  Each run evaluates 35-fold LOSO on clean68 (68 videos, 33 subjects) and can optionally report full71 (71 videos, 35 subjects).
+  Claim a run by setting `assignee` and updating `status` before pushing results back to experiments/.
+
+tracks:
+  - rtmpose_m_lb4
+  - rtmpose_tiny_lb4
+  - dwpose_m_lb4
+  - dwpose_m_lb8
+  - pmpose_s_lb4
+  - yolo26n_lb4
+
+input_variants:
+  - raw_mask
+  - clean_causal
+
+models:
+  - name: logreg
+    compute: cpu
+    notes: "Baseline standardized L2 logistic regression on domain kinematics + spectral Freeze Index + mask features."
+  - name: lightgbm
+    compute: cpu
+    notes: "Histogram GBDT with native NaN handling and inner-val early stopping."
+  - name: causal_tcn
+    compute: gpu_T4
+    notes: "Mask-aware causal dilated TCN (dilations 1,2,4,8) at 30Hz (60-frame window)."
+  - name: light_stgcn
+    compute: gpu_T4
+    notes: "Lower-body spatial-temporal graph conv supporting both LB4 (4 joints) and LB8 (8 joints)."
+
+runs:
+  # Priority pilot subset (can launch first for quick sanity & comparison)
+  - exp_id: s1_rtmpose_m_lb4_clean_logreg
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: logreg
+    compute: cpu
+    priority: 1
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_rtmpose_m_lb4_raw_logreg
+    track: rtmpose_m_lb4
+    input_variant: raw_mask
+    cohort: clean68
+    model: logreg
+    compute: cpu
+    priority: 1
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_rtmpose_m_lb4_clean_lightgbm
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: lightgbm
+    compute: cpu
+    priority: 1
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_rtmpose_m_lb4_raw_lightgbm
+    track: rtmpose_m_lb4
+    input_variant: raw_mask
+    cohort: clean68
+    model: lightgbm
+    compute: cpu
+    priority: 1
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_rtmpose_m_lb4_clean_causal_tcn
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: causal_tcn
+    compute: gpu_T4
+    priority: 1
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_rtmpose_m_lb4_clean_light_stgcn
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: light_stgcn
+    compute: gpu_T4
+    priority: 1
+    assignee: unassigned
+    status: planned
+
+  # Remaining 5 pose tracks (claim per teammate / batch)
+  - exp_id: s1_dwpose_m_lb4_clean_lightgbm
+    track: dwpose_m_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: lightgbm
+    compute: cpu
+    priority: 2
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_dwpose_m_lb8_clean_lightgbm
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    cohort: clean68
+    model: lightgbm
+    compute: cpu
+    priority: 2
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_rtmpose_tiny_lb4_clean_lightgbm
+    track: rtmpose_tiny_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: lightgbm
+    compute: cpu
+    priority: 2
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_pmpose_s_lb4_clean_lightgbm
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: lightgbm
+    compute: cpu
+    priority: 2
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_yolo26n_lb4_clean_lightgbm
+    track: yolo26n_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: lightgbm
+    compute: cpu
+    priority: 2
+    assignee: unassigned
+    status: planned
+
+  - exp_id: s1_dwpose_m_lb8_clean_light_stgcn
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    cohort: clean68
+    model: light_stgcn
+    compute: gpu_T4
+    priority: 2
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_dwpose_m_lb4_clean_causal_tcn
+    track: dwpose_m_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: causal_tcn
+    compute: gpu_T4
+    priority: 2
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_rtmpose_tiny_lb4_clean_causal_tcn
+    track: rtmpose_tiny_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: causal_tcn
+    compute: gpu_T4
+    priority: 2
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_pmpose_s_lb4_clean_causal_tcn
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: causal_tcn
+    compute: gpu_T4
+    priority: 2
+    assignee: unassigned
+    status: planned
+  - exp_id: s1_yolo26n_lb4_clean_causal_tcn
+    track: yolo26n_lb4
+    input_variant: clean_causal
+    cohort: clean68
+    model: causal_tcn
+    compute: gpu_T4
+    priority: 2
+    assignee: unassigned
+    status: planned
