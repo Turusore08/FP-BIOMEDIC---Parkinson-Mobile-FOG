@@ -203,8 +203,9 @@ def _read_oof(exp_dir: Path) -> pd.DataFrame:
 def _reconstruct_trial_frames(
     df_oof: pd.DataFrame,
     trials_meta: dict[str, dict[str, Any]],
+    native_frame_probs: dict[str, np.ndarray] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Reconstruct overlap-averaged continuous frame probabilities per clean68 trial."""
+    """Reconstruct overlap-averaged or load native 30Hz continuous frame probabilities per clean68 trial."""
     frames_by_trial: dict[str, dict[str, Any]] = {}
     for tname, g in df_oof.groupby("trial_name", sort=True):
         tname_str = str(tname)
@@ -228,7 +229,13 @@ def _reconstruct_trial_frames(
         covered = imu & (prob_cnt > 0)
         frame_prob = np.zeros(n_frames, dtype=np.float64)
         if covered.any():
-            frame_prob[covered] = prob_sum[covered] / prob_cnt[covered]
+            if native_frame_probs is not None and tname_str in native_frame_probs:
+                nf = np.asarray(native_frame_probs[tname_str], dtype=np.float64)
+                if len(nf) != n_frames:
+                    raise ValueError(f"Native frame prob length mismatch for {tname_str}: {len(nf)} != {n_frames}")
+                frame_prob[covered] = nf[covered]
+            else:
+                frame_prob[covered] = prob_sum[covered] / prob_cnt[covered]
 
         true_segs = _extract_segments(y_fog & covered)
         nonfog_covered = int((covered & (~y_fog)).sum())
@@ -292,9 +299,10 @@ def _compute_metrics_from_counts(
 def evaluate_nested_loso_postprocess(
     df_oof: pd.DataFrame,
     trials_meta: dict[str, dict[str, Any]],
+    native_frame_probs: dict[str, np.ndarray] | None = None,
 ) -> dict[str, Any]:
     """Run strict zero-leakage 33-fold nested-LOSO temporal post-processing on clean68 OOF predictions."""
-    frames_by_trial = _reconstruct_trial_frames(df_oof, trials_meta)
+    frames_by_trial = _reconstruct_trial_frames(df_oof, trials_meta, native_frame_probs=native_frame_probs)
     subjects = sorted({t["subject_id"] for t in frames_by_trial.values()})
     subj_to_idx = {sid: i for i, sid in enumerate(subjects)}
     n_subj = len(subjects)
@@ -437,6 +445,7 @@ def evaluate_nested_loso_postprocess(
         "pp_ward_fragmentation": pp_ep["fragmentation"],
         "raw_fog_free_spec_mean": float(np.mean(fog_free_specs_raw)) if fog_free_specs_raw else None,
         "pp_fog_free_spec_mean": float(np.mean(fog_free_specs_pp)) if fog_free_specs_pp else None,
+        "prob_source": "native_30hz" if native_frame_probs else "window_reconstructed",
         "mode_params": {
             "smooth_sec": round(mode_tuple[0] / 30.0, 2),
             "thr_delta": mode_tuple[1],
@@ -484,6 +493,60 @@ ENSEMBLE_SPECS: list[dict[str, Any]] = [
             "s1_dwpose_m_lb8_clean_lightgbm",
             "s1_pmpose_s_lb4_clean_lightgbm",
             "s1_rtmpose_m_lb4_clean_causal_conv_gru",
+        ],
+    },
+    {
+        "exp_id": "ens_s2_causal_dwpose_lb8",
+        "track": "dwpose_m_lb8",
+        "members": [
+            "s1_dwpose_m_lb8_clean_catboost",
+            "s2_dwpose_m_lb8_clean_multirocket",
+            "s2_dwpose_m_lb8_clean_mstcn_causal",
+            "s2_dwpose_m_lb8_clean_msgcn_causal",
+        ],
+    },
+    {
+        "exp_id": "ens_s2_causal_pmpose_s",
+        "track": "pmpose_s_lb4",
+        "members": [
+            "s1_pmpose_s_lb4_clean_catboost",
+            "s2_pmpose_s_lb4_clean_multirocket",
+            "s2_pmpose_s_lb4_clean_mstcn_causal",
+            "s2_pmpose_s_lb4_clean_mamba_causal",
+        ],
+    },
+    {
+        "exp_id": "ens_s2_causal_rtmpose_m",
+        "track": "rtmpose_m_lb4",
+        "members": [
+            "s1_rtmpose_m_lb4_clean_catboost",
+            "s2_rtmpose_m_lb4_clean_multirocket",
+            "s2_rtmpose_m_lb4_clean_mstcn_causal",
+            "s2_rtmpose_m_lb4_clean_mamba_causal",
+        ],
+    },
+    {
+        "exp_id": "ens_s2_causal_cross_top",
+        "track": "dwpose_lb8+pmpose+rtmpose_m",
+        "members": [
+            "s1_dwpose_m_lb8_clean_catboost",
+            "s1_pmpose_s_lb4_clean_catboost",
+            "s1_rtmpose_m_lb4_clean_catboost",
+            "s2_dwpose_m_lb8_clean_multirocket",
+            "s2_pmpose_s_lb4_clean_mstcn_causal",
+            "s2_dwpose_m_lb8_clean_msgcn_causal",
+            "s2_pmpose_s_lb4_clean_mamba_causal",
+        ],
+    },
+    {
+        "exp_id": "ens_s2_acausal_upper_bound",
+        "track": "dwpose_lb8+pmpose_acausal",
+        "members": [
+            "s1_dwpose_m_lb8_clean_catboost",
+            "s2_dwpose_m_lb8_clean_mstcn_acausal",
+            "s2_pmpose_s_lb4_clean_mstcn_acausal",
+            "s2_dwpose_m_lb8_clean_msgcn_acausal",
+            "s2_pmpose_s_lb4_clean_mamba_bi",
         ],
     },
 ]
@@ -562,7 +625,12 @@ def run_all_postprocess_and_ensembles(data_dir: str | Path, runs_root: str | Pat
         hl = dict(doc.get("metrics_headline") or {})
 
         df_oof = _read_oof(edir)
-        pp_res = evaluate_nested_loso_postprocess(df_oof, trials_meta)
+        native_fp_path = edir / "oof_frame_predictions.npz"
+        native_frame_probs: dict[str, np.ndarray] | None = None
+        if native_fp_path.is_file():
+            with np.load(native_fp_path, allow_pickle=False) as zf:
+                native_frame_probs = {k: zf[k].astype(np.float64) for k in zf.files}
+        pp_res = evaluate_nested_loso_postprocess(df_oof, trials_meta, native_frame_probs=native_frame_probs)
         atomic_write_json(edir / "postprocess_metrics.json", pp_res)
 
         row = {

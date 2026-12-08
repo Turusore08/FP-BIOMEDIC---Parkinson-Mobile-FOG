@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 1067.913,
+  "exp_id": "s2_rtmpose_m_lb4_clean_mstcn_acausal",
+  "updated_at_utc": "2026-12-08T07:18:09.326469+00:00"
+}

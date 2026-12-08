@@ -96,7 +96,8 @@
         "onset_latency_mean_sec": -2.169692902044548,
         "fa_per_hour": 56.39861124418371,
         "nonfog_hours": 1.8085551709488072,
-        "smooth_sec": 0.0
+        "smooth_sec": 0.0,
+        "prob_source": "window_reconstructed"
       }
     }
   }

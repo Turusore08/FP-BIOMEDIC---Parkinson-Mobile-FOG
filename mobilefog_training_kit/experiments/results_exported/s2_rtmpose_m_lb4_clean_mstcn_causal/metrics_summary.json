@@ -1,0 +1,129 @@
+{
+  "cohorts": {
+    "clean68": {
+      "cohort": "clean68",
+      "window_oof": {
+        "n_windows": 8002,
+        "n_pos": 1556,
+        "n_neg": 6446,
+        "pos_rate": 0.1944513871532117,
+        "roc_auc": 0.8767947201468878,
+        "pr_auc": 0.7486929520342035,
+        "f1": 0.7036700030330604,
+        "precision": 0.6662837449741528,
+        "recall": 0.7455012853470437,
+        "specificity": 0.9098665839280173,
+        "balanced_accuracy": 0.8276839346375305,
+        "brier_score": 0.10569935171710186,
+        "tp": 1160,
+        "fp": 581,
+        "tn": 5865,
+        "fn": 396
+      },
+      "patient_level": {
+        "total_subjects": 33,
+        "two_class_subjects": 23,
+        "fog_free_subjects": 10,
+        "roc_auc": {
+          "n": 23,
+          "mean": 0.7811107542257375,
+          "std": 0.14098141697709765,
+          "median": 0.8426003344481605,
+          "ci95_low": 0.7210100301183126,
+          "ci95_high": 0.8350995544202646
+        },
+        "pr_auc": {
+          "n": 23,
+          "mean": 0.5619637555081726,
+          "std": 0.3322864026130149,
+          "median": 0.5960276041846845,
+          "ci95_low": 0.43372499001334625,
+          "ci95_high": 0.6968080935650585
+        },
+        "f1": {
+          "n": 23,
+          "mean": 0.41984956666882056,
+          "std": 0.34122229334204524,
+          "median": 0.34615384615384615,
+          "ci95_low": 0.2798608918017248,
+          "ci95_high": 0.5576456781644402
+        },
+        "sensitivity": {
+          "n": 23,
+          "mean": 0.5185622797329605,
+          "std": 0.3900541209557132,
+          "median": 0.5161290322580645,
+          "ci95_low": 0.37237307289384175,
+          "ci95_high": 0.6640771039453365
+        },
+        "specificity": {
+          "n": 23,
+          "mean": 0.7069360194249299,
+          "std": 0.34983602714706025,
+          "median": 0.921875,
+          "ci95_low": 0.5704850166363494,
+          "ci95_high": 0.8430846281427566
+        },
+        "fog_free_specificity": {
+          "n": 10,
+          "mean": 0.9776836158192092,
+          "std": 0.04066335965701162,
+          "median": 1.0,
+          "ci95_low": 0.9525282485875706,
+          "ci95_high": 0.9977401129943502
+        },
+        "fog_free_fa_rate": {
+          "n": 10,
+          "mean": 0.02231638418079096,
+          "std": 0.04066335965701162,
+          "median": 0.0,
+          "ci95_low": 0.002245762711864387,
+          "ci95_high": 0.048891242937853095
+        }
+      },
+      "episode_level": {
+        "n_true_episodes": 163,
+        "n_pred_episodes": 174,
+        "detected": 73,
+        "deletion": 90,
+        "insertion": 107,
+        "merge": 14,
+        "fragmentation": 10,
+        "event_precision": 0.3850574712643678,
+        "event_recall": 0.44785276073619634,
+        "event_f1": 0.4140879651187402,
+        "onset_latency_median_sec": 0.0,
+        "onset_latency_mean_sec": -10.769878108038512,
+        "fa_per_hour": 59.163249050271155,
+        "nonfog_hours": 1.8085551709488072,
+        "smooth_sec": 0.0,
+        "prob_source": "window_reconstructed"
+      },
+      "native_frame_episode_level": {
+        "n_true_episodes": 163,
+        "n_pred_episodes": 505,
+        "detected": 84,
+        "deletion": 79,
+        "insertion": 339,
+        "merge": 11,
+        "fragmentation": 25,
+        "event_precision": 0.3287128712871287,
+        "event_recall": 0.5153374233128835,
+        "event_f1": 0.4013932467831544,
+        "onset_latency_median_sec": 0.3502500411887952,
+        "onset_latency_mean_sec": -4.641452041880809,
+        "fa_per_hour": 187.44244325272822,
+        "nonfog_hours": 1.8085551709488072,
+        "smooth_sec": 0.0,
+        "prob_source": "native_30hz"
+      }
+    }
+  },
+  "exp_id": "s2_rtmpose_m_lb4_clean_mstcn_causal",
+  "track": "rtmpose_m_lb4",
+  "input_variant": "clean_causal",
+  "cohort_trained": "clean68",
+  "model": "mstcn_causal",
+  "completed_folds": 33,
+  "total_folds": 33
+}

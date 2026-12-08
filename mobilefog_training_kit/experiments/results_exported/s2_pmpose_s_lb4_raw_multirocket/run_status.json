@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 108.325,
+  "exp_id": "s2_pmpose_s_lb4_raw_multirocket",
+  "updated_at_utc": "2026-12-08T07:17:32.789531+00:00"
+}

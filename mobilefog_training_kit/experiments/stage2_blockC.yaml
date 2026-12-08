@@ -1,0 +1,175 @@
+stage: stage2
+description: >
+  Blok C Stage 2 runs (18 x 33-fold LOSO on clean68): 4 CPU Numba MultiROCKET runs
+  and 14 GPU T4 full-trial sequence/graph runs (MS-TCN causal & acausal, MS-GCN causal & acausal,
+  and Causal / Bidirectional Mamba Selective SSM).
+defaults:
+  stage: stage2
+  cohort: clean68
+  seed: 42
+  parent_exp_id: stage1_48run_benchmark
+
+runs:
+  # --- CPU MultiROCKET (4 runs) ---
+  - exp_id: s2_dwpose_m_lb8_clean_multirocket
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: multirocket
+  - exp_id: s2_pmpose_s_lb4_clean_multirocket
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: multirocket
+  - exp_id: s2_rtmpose_m_lb4_clean_multirocket
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: multirocket
+  - exp_id: s2_pmpose_s_lb4_raw_multirocket
+    track: pmpose_s_lb4
+    input_variant: raw_mask
+    model: multirocket
+
+  # --- GPU Full-Trial MS-TCN (6 runs) ---
+  - exp_id: s2_dwpose_m_lb8_clean_mstcn_causal
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: mstcn_causal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_pmpose_s_lb4_clean_mstcn_causal
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: mstcn_causal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_rtmpose_m_lb4_clean_mstcn_causal
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: mstcn_causal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_dwpose_m_lb8_clean_mstcn_acausal
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: mstcn_acausal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_pmpose_s_lb4_clean_mstcn_acausal
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: mstcn_acausal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_rtmpose_m_lb4_clean_mstcn_acausal
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: mstcn_acausal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+
+  # --- GPU Full-Trial MS-GCN (4 runs) ---
+  - exp_id: s2_dwpose_m_lb8_clean_msgcn_causal
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: msgcn_causal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_pmpose_s_lb4_clean_msgcn_causal
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: msgcn_causal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_dwpose_m_lb8_clean_msgcn_acausal
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: msgcn_acausal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_pmpose_s_lb4_clean_msgcn_acausal
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: msgcn_acausal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+
+  # --- GPU Full-Trial Mamba Selective SSM (4 runs) ---
+  - exp_id: s2_pmpose_s_lb4_clean_mamba_causal
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: mamba_causal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_rtmpose_m_lb4_clean_mamba_causal
+    track: rtmpose_m_lb4
+    input_variant: clean_causal
+    model: mamba_causal
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_pmpose_s_lb4_clean_mamba_bi
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: mamba_bi
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10
+  - exp_id: s2_dwpose_m_lb8_clean_mamba_bi
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: mamba_bi
+    epochs: 50
+    batch_size: 8
+    lr: 0.001
+    weight_decay: 0.001
+    patience: 15
+    commit_every_epochs: 10

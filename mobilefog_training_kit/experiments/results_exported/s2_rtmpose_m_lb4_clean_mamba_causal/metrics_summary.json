@@ -1,0 +1,129 @@
+{
+  "cohorts": {
+    "clean68": {
+      "cohort": "clean68",
+      "window_oof": {
+        "n_windows": 8002,
+        "n_pos": 1556,
+        "n_neg": 6446,
+        "pos_rate": 0.1944513871532117,
+        "roc_auc": 0.8714985958092023,
+        "pr_auc": 0.7819508728019265,
+        "f1": 0.7004036013660354,
+        "precision": 0.6774774774774774,
+        "recall": 0.7249357326478149,
+        "specificity": 0.9166925224945702,
+        "balanced_accuracy": 0.8208141275711925,
+        "brier_score": 0.09144149381552866,
+        "tp": 1128,
+        "fp": 537,
+        "tn": 5909,
+        "fn": 428
+      },
+      "patient_level": {
+        "total_subjects": 33,
+        "two_class_subjects": 23,
+        "fog_free_subjects": 10,
+        "roc_auc": {
+          "n": 23,
+          "mean": 0.7973201879744601,
+          "std": 0.12567884511354854,
+          "median": 0.7929964539007093,
+          "ci95_low": 0.7452466908545329,
+          "ci95_high": 0.8463533475771753
+        },
+        "pr_auc": {
+          "n": 23,
+          "mean": 0.6218613540296128,
+          "std": 0.30124211519542726,
+          "median": 0.6373807709720576,
+          "ci95_low": 0.4963274779755066,
+          "ci95_high": 0.7397549861091934
+        },
+        "f1": {
+          "n": 23,
+          "mean": 0.47022284554696403,
+          "std": 0.318214801599531,
+          "median": 0.4380952380952381,
+          "ci95_low": 0.34731618774262024,
+          "ci95_high": 0.5918486137093939
+        },
+        "sensitivity": {
+          "n": 23,
+          "mean": 0.5652027206423166,
+          "std": 0.3320472656695205,
+          "median": 0.5714285714285714,
+          "ci95_low": 0.4313354804331191,
+          "ci95_high": 0.6893743831506326
+        },
+        "specificity": {
+          "n": 23,
+          "mean": 0.7612588050019111,
+          "std": 0.2699286570956119,
+          "median": 0.828125,
+          "ci95_low": 0.6537048814341466,
+          "ci95_high": 0.8642196595635937
+        },
+        "fog_free_specificity": {
+          "n": 10,
+          "mean": 0.9895480225988701,
+          "std": 0.0174161445401599,
+          "median": 1.0,
+          "ci95_low": 0.9788064971751411,
+          "ci95_high": 0.9985875706214689
+        },
+        "fog_free_fa_rate": {
+          "n": 10,
+          "mean": 0.010451977401129941,
+          "std": 0.0174161445401599,
+          "median": 0.0,
+          "ci95_low": 0.0014124293785310771,
+          "ci95_high": 0.021751412429378524
+        }
+      },
+      "episode_level": {
+        "n_true_episodes": 163,
+        "n_pred_episodes": 188,
+        "detected": 86,
+        "deletion": 77,
+        "insertion": 90,
+        "merge": 11,
+        "fragmentation": 16,
+        "event_precision": 0.5212765957446809,
+        "event_recall": 0.5276073619631901,
+        "event_f1": 0.5244228734988489,
+        "onset_latency_median_sec": 0.016678700122133,
+        "onset_latency_mean_sec": -2.4490607580156047,
+        "fa_per_hour": 49.76348050957387,
+        "nonfog_hours": 1.8085551709488072,
+        "smooth_sec": 0.0,
+        "prob_source": "window_reconstructed"
+      },
+      "native_frame_episode_level": {
+        "n_true_episodes": 163,
+        "n_pred_episodes": 901,
+        "detected": 101,
+        "deletion": 62,
+        "insertion": 646,
+        "merge": 11,
+        "fragmentation": 49,
+        "event_precision": 0.2830188679245283,
+        "event_recall": 0.6196319018404908,
+        "event_f1": 0.3885611695306489,
+        "onset_latency_median_sec": 0.20014454153997754,
+        "onset_latency_mean_sec": -2.3383308444066766,
+        "fa_per_hour": 357.19120454649686,
+        "nonfog_hours": 1.8085551709488072,
+        "smooth_sec": 0.0,
+        "prob_source": "native_30hz"
+      }
+    }
+  },
+  "exp_id": "s2_rtmpose_m_lb4_clean_mamba_causal",
+  "track": "rtmpose_m_lb4",
+  "input_variant": "clean_causal",
+  "cohort_trained": "clean68",
+  "model": "mamba_causal",
+  "completed_folds": 33,
+  "total_folds": 33
+}

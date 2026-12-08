@@ -18,6 +18,7 @@
   "pp_ward_fragmentation": 19,
   "raw_fog_free_spec_mean": 0.9934640522875817,
   "pp_fog_free_spec_mean": 0.9928415810768753,
+  "prob_source": "window_reconstructed",
   "mode_params": {
     "smooth_sec": 0.03,
     "thr_delta": 0.0,

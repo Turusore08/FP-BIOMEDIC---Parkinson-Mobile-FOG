@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 2031.398,
+  "exp_id": "s2_pmpose_s_lb4_clean_msgcn_causal",
+  "updated_at_utc": "2026-12-08T07:18:50.526154+00:00"
+}

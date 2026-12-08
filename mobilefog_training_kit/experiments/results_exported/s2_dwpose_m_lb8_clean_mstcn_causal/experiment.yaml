@@ -1,0 +1,65 @@
+schema_version: 1.1.0
+exp_id: s2_dwpose_m_lb8_clean_mstcn_causal
+patch_id: s2_dwpose_m_lb8_clean_mstcn_causal.0
+parent_exp_id: stage1_48run_benchmark
+stage: stage2
+status: completed
+created_at_utc: '2026-12-08T05:08:34.091122+00:00'
+updated_at_utc: '2026-12-08T07:17:35.860735+00:00'
+objective: LOSO benchmark on track=dwpose_m_lb8, input=clean_causal, cohort=clean68,
+  model=mstcn_causal.
+changes_from_parent:
+- track=dwpose_m_lb8, input=clean_causal, cohort=clean68, model=mstcn_causal
+dataset:
+  track: dwpose_m_lb8
+  input_variant: clean_causal
+  cohort: clean68
+  n_windows: 8002
+  n_pos_windows: 1556
+  n_subjects: 33
+  dataset_manifest_sha256: d708dbe80a05a8f718de9c6a9b0622bff66159ae2fec4714b349c154570028e1
+model:
+  family: mstcn_causal
+  hardware: cuda
+  seed: 42
+  epochs: 50
+progress:
+  total_folds: 33
+  completed_folds: 33
+  remaining_folds: 0
+  resumed_count: 33
+  elapsed_sec: 1033.983
+metrics_headline:
+  clean68_window_pr_auc: 0.7385342015837688
+  clean68_window_roc_auc: 0.905449374953639
+  clean68_window_f1: 0.7183698296836983
+  clean68_patient_pr_auc_mean: 0.5426273892219787
+  clean68_episode_f1: 0.4183111289191626
+  clean68_native_episode_f1: 0.3837695657798284
+  clean68_native_fa_per_hour: 197.395139354643
+patches:
+- patch_id: s2_dwpose_m_lb8_clean_mstcn_causal.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-08T05:08:34.119108+00:00'
+  summary: LOSO benchmark on track=dwpose_m_lb8, input=clean_causal, cohort=clean68,
+    model=mstcn_causal.
+  reason: Recorded training execution config.
+  changes:
+  - Run mstcn_causal on dwpose_m_lb8 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 50
+    resume: true
+  updated_at_utc: '2026-12-08T07:17:14.220456+00:00'
+artifacts:
+  config: config.json
+  run_status: run_status.json
+  experiment_yaml: experiment.yaml
+  patch_history_yaml: patch_history.yaml
+  oof_parquet: oof_predictions.parquet
+  oof_csv: oof_predictions.csv
+  per_fold_metrics: per_fold_metrics.csv
+  metrics_summary: metrics_summary.json
+  folds_dir: folds/
+notes:
+- Evaluated 33/33 folds in 1078.0s.
+- Evaluated 33/33 folds in 1034.0s.

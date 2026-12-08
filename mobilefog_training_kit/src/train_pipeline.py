@@ -17,12 +17,22 @@ KIT_ROOT = Path(__file__).resolve().parents[1]
 if str(KIT_ROOT) not in sys.path:
     sys.path.insert(0, str(KIT_ROOT))
 
-from src.artifacts import ExperimentStore, commit_volume
-from src.data_loader import TRACK_IDS, load_track_dataset
-from src.metrics import evaluate_oof_dataframe
+from src.artifacts import ExperimentStore, atomic_save_npz, commit_volume
+from src.data_loader import TRACK_IDS, load_track_dataset, load_trial_dataset
+from src.metrics import compute_frame_episode_metrics, evaluate_oof_dataframe
 from src.models_tabular import TABULAR_MODELS, train_tabular_loso
 
-ALL_MODELS = TABULAR_MODELS + ("causal_tcn", "light_stgcn", "causal_conv_gru")
+MULTIROCKET_MODELS = ("multirocket",)
+TORCH_MODELS = ("causal_tcn", "light_stgcn", "causal_conv_gru")
+FULL_TRIAL_MODELS = (
+    "mstcn_causal",
+    "mstcn_acausal",
+    "msgcn_causal",
+    "msgcn_acausal",
+    "mamba_causal",
+    "mamba_bi",
+)
+ALL_MODELS = TABULAR_MODELS + MULTIROCKET_MODELS + TORCH_MODELS + FULL_TRIAL_MODELS
 
 
 def _parse_folds(folds_arg: str, all_subjects: list[int]) -> list[int]:
@@ -33,6 +43,19 @@ def _parse_folds(folds_arg: str, all_subjects: list[int]) -> list[int]:
     if unknown:
         raise ValueError(f"Requested folds {unknown} not present in cohort subjects {all_subjects}")
     return chosen
+
+
+def _collect_oof_frame_probs(store: ExperimentStore, all_subjects: list[int]) -> dict[str, np.ndarray]:
+    frame_probs: dict[str, np.ndarray] = {}
+    for sid in all_subjects:
+        fpath = store.fold_dir(sid) / "test_frame_preds.npz"
+        if not fpath.is_file():
+            continue
+        with np.load(fpath, allow_pickle=False) as z:
+            for key in z.files:
+                if key.startswith("prob__"):
+                    frame_probs[key[len("prob__") :]] = z[key].astype(np.float32)
+    return frame_probs
 
 
 def _collect_oof_dataframe(store: ExperimentStore, all_subjects: list[int]) -> pd.DataFrame:
@@ -99,7 +122,16 @@ def run_experiment(
     manifest_file = data_path / "dataset_manifest.json"
     manifest_sha = hashlib.sha256(manifest_file.read_bytes()).hexdigest() if manifest_file.is_file() else None
 
-    dataset = load_track_dataset(data_path, track_id=track, input_variant=input_variant, cohort=cohort)
+    is_fulltrial = model in FULL_TRIAL_MODELS
+    is_tabular = model in TABULAR_MODELS
+    is_multirocket = model in MULTIROCKET_MODELS
+    is_cpu = is_tabular or is_multirocket
+
+    dataset = (
+        load_trial_dataset(data_path, track_id=track, input_variant=input_variant, cohort=cohort)
+        if is_fulltrial
+        else load_track_dataset(data_path, track_id=track, input_variant=input_variant, cohort=cohort)
+    )
     all_subjects = sorted({int(x) for x in dataset.subject_id.tolist()})
     target_folds = _parse_folds(folds_arg, all_subjects)
 
@@ -108,8 +140,21 @@ def run_experiment(
     effective_obj = objective or (
         f"LOSO benchmark on track={track}, input={input_variant}, cohort={cohort}, model={model}."
     )
-    is_tabular = model in TABULAR_MODELS
-    hardware = "cpu" if is_tabular else ("cuda" if device == "cuda" else device)
+    hardware = "cpu" if is_cpu else ("cuda" if device == "cuda" else device)
+
+    if is_tabular:
+        hparams: dict[str, Any] = {"model": model}
+    elif is_multirocket:
+        hparams = {"model": model, "type": "numba_multirocket_ridge"}
+    else:
+        hparams = {
+            "model": model,
+            "epochs": epochs,
+            "batch_size": batch_size,
+            "lr": lr,
+            "weight_decay": weight_decay,
+            "patience": patience,
+        }
 
     store.save_config(
         {
@@ -127,18 +172,7 @@ def run_experiment(
             "total_subjects": len(all_subjects),
             "dataset_manifest_sha256": manifest_sha,
             "window_spec": {"fps": 30, "window_frames": 60, "stride_frames": 30, "zero_fill": False},
-            "hyperparameters": (
-                {"model": model}
-                if is_tabular
-                else {
-                    "model": model,
-                    "epochs": epochs,
-                    "batch_size": batch_size,
-                    "lr": lr,
-                    "weight_decay": weight_decay,
-                    "patience": patience,
-                }
-            ),
+            "hyperparameters": hparams,
         }
     )
     store.init_experiment_yaml(
@@ -156,7 +190,7 @@ def run_experiment(
             "n_subjects": len(all_subjects),
             "dataset_manifest_sha256": manifest_sha,
         },
-        model={"family": model, "hardware": hardware, "seed": seed, "epochs": None if is_tabular else epochs},
+        model={"family": model, "hardware": hardware, "seed": seed, "epochs": None if is_cpu else epochs},
         total_folds=len(all_subjects),
     )
     store.append_patch_entry(
@@ -165,7 +199,7 @@ def run_experiment(
         summary=effective_obj,
         reason="Recorded training execution config.",
         changes=changes or [f"Run {model} on {track} ({input_variant}, {cohort}) folds={folds_arg}"],
-        extra={"epochs": None if is_tabular else epochs, "resume": resume},
+        extra={"epochs": None if is_cpu else epochs, "resume": resume},
     )
 
     if is_tabular:
@@ -176,6 +210,39 @@ def run_experiment(
             folds=target_folds,
             all_subjects=all_subjects,
             seed=seed,
+            resume=resume,
+            modal_vol=modal_vol,
+        )
+    elif is_multirocket:
+        from src.models_multirocket import train_multirocket_loso
+
+        completed_now, resumed_count = train_multirocket_loso(
+            dataset,
+            store,
+            model_name=model,
+            folds=target_folds,
+            all_subjects=all_subjects,
+            seed=seed,
+            resume=resume,
+            modal_vol=modal_vol,
+        )
+    elif is_fulltrial:
+        from src.models_fulltrial import train_fulltrial_loso
+
+        completed_now, resumed_count = train_fulltrial_loso(
+            dataset,
+            store,
+            model_name=model,
+            folds=target_folds,
+            all_subjects=all_subjects,
+            seed=seed,
+            epochs=epochs,
+            batch_size=batch_size,
+            lr=lr,
+            weight_decay=weight_decay,
+            patience=patience,
+            commit_every_epochs=commit_every_epochs,
+            device_pref=device,
             resume=resume,
             modal_vol=modal_vol,
         )
@@ -212,6 +279,16 @@ def run_experiment(
     summary_dict["completed_folds"] = sum(1 for sid in all_subjects if store.is_fold_done(sid))
     summary_dict["total_folds"] = len(all_subjects)
 
+    native_ep: dict[str, Any] | None = None
+    if is_fulltrial:
+        frame_probs_by_trial = _collect_oof_frame_probs(store, all_subjects)
+        if frame_probs_by_trial:
+            atomic_save_npz(store.exp_dir / "oof_frame_predictions.npz", compressed=True, **frame_probs_by_trial)
+            clean_df = oof_df[oof_df["in_clean68"]].copy() if ("in_clean68" in oof_df and cohort != "clean68") else oof_df
+            native_ep = compute_frame_episode_metrics(frame_probs_by_trial, clean_df, dataset.trials_meta)
+            if "clean68" in summary_dict["cohorts"]:
+                summary_dict["cohorts"]["clean68"]["native_frame_episode_level"] = native_ep
+
     store.save_aggregated_outputs(
         oof_df=oof_df,
         per_fold_rows=per_fold_rows,
@@ -232,6 +309,9 @@ def run_experiment(
         headline[f"{cname}_window_f1"] = cdata["window_oof"]["f1"]
         headline[f"{cname}_patient_pr_auc_mean"] = cdata["patient_level"]["pr_auc"]["mean"]
         headline[f"{cname}_episode_f1"] = cdata["episode_level"]["event_f1"]
+    if native_ep is not None:
+        headline["clean68_native_episode_f1"] = native_ep["event_f1"]
+        headline["clean68_native_fa_per_hour"] = native_ep["fa_per_hour"]
 
     store.update_run_status(
         {

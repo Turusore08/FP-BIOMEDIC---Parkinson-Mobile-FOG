@@ -47,6 +47,20 @@ class WindowedPoseDataset:
     trials_meta: dict[str, dict[str, Any]]
 
 
+@dataclass
+class FullTrialPoseDataset:
+    """Full uncropped 30Hz trial pose tensors with aligned window metadata for sequence evaluation."""
+
+    track_id: str
+    input_variant: str
+    cohort: str
+    joint_names: tuple[str, ...]
+    trials: list[dict[str, Any]]
+    y: np.ndarray            # (W,) int8 concatenated window labels
+    subject_id: np.ndarray   # (W,) int32 concatenated window subject IDs
+    trials_meta: dict[str, dict[str, Any]]
+
+
 def _consecutive(mask: np.ndarray, width: int) -> np.ndarray:
     return sliding_window_view(mask, width).all(axis=-1)
 
@@ -60,13 +74,12 @@ def _eligible_windows(complete: np.ndarray, starts: np.ndarray) -> np.ndarray:
     return (windows.mean(axis=1) >= 0.90) & ~long_gap
 
 
-def load_track_dataset(
+def _load_raw_bundle(
     data_dir: str | Path,
     track_id: str,
-    input_variant: str = "clean_causal",
-    cohort: str = "clean68",
-) -> WindowedPoseDataset:
-    """Load frozen NPZ bundle and slice 30Hz 2s (60-frame) / stride 1s (30-frame) windows."""
+    input_variant: str,
+    cohort: str,
+) -> tuple[tuple[str, ...], list[dict[str, Any]], dict[str, dict[str, Any]]]:
     if track_id not in TRACK_IDS:
         raise ValueError(f"Unknown track_id={track_id!r}; expected one of {TRACK_IDS}")
     if input_variant not in ("raw_mask", "clean_causal"):
@@ -102,19 +115,7 @@ def load_track_dataset(
             valid_all = tr["clean_valid_mask"].astype(bool)
             imputed_all = tr["imputed_mask"].astype(bool)
 
-    xy_windows: list[np.ndarray] = []
-    vm_windows: list[np.ndarray] = []
-    imp_windows: list[np.ndarray] = []
-    conf_windows: list[np.ndarray] = []
-    y_list: list[np.ndarray] = []
-    fog_frac_list: list[np.ndarray] = []
-    subj_list: list[np.ndarray] = []
-    tidx_list: list[np.ndarray] = []
-    tname_list: list[str] = []
-    clean_list: list[np.ndarray] = []
-    wstart_list: list[np.ndarray] = []
-    wend_list: list[np.ndarray] = []
-    usable_list: list[np.ndarray] = []
+    per_trial: list[dict[str, Any]] = []
     trials_meta: dict[str, dict[str, Any]] = {}
 
     for t_idx, t_name in enumerate(trial_names):
@@ -149,18 +150,64 @@ def load_track_dataset(
 
         complete = vm_t.all(axis=1)
         usable = _eligible_windows(complete, starts)
+        per_trial.append(
+            {
+                "trial_idx": t_idx,
+                "trial_name": t_name,
+                "subject_id": sid,
+                "in_clean68": is_clean,
+                "fps": float(fps_arr[t_idx]),
+                "n_frames": n,
+                "xy": xy_t,
+                "valid_mask": vm_t,
+                "imputed_mask": imp_t,
+                "conf": conf_t,
+                "inside_imu_mask": imu_t,
+                "y_fog": fog_t,
+                "starts": starts,
+                "usable": usable,
+            }
+        )
 
-        xy_w = sliding_window_view(xy_t, WINDOW_FRAMES, axis=0)[starts]
+    return joint_names, per_trial, trials_meta
+
+
+def load_track_dataset(
+    data_dir: str | Path,
+    track_id: str,
+    input_variant: str = "clean_causal",
+    cohort: str = "clean68",
+) -> WindowedPoseDataset:
+    """Load frozen NPZ bundle and slice 30Hz 2s (60-frame) / stride 1s (30-frame) windows."""
+    joint_names, per_trial, trials_meta = _load_raw_bundle(data_dir, track_id, input_variant, cohort)
+
+    xy_windows: list[np.ndarray] = []
+    vm_windows: list[np.ndarray] = []
+    imp_windows: list[np.ndarray] = []
+    conf_windows: list[np.ndarray] = []
+    y_list: list[np.ndarray] = []
+    fog_frac_list: list[np.ndarray] = []
+    subj_list: list[np.ndarray] = []
+    tidx_list: list[np.ndarray] = []
+    tname_list: list[str] = []
+    clean_list: list[np.ndarray] = []
+    wstart_list: list[np.ndarray] = []
+    wend_list: list[np.ndarray] = []
+    usable_list: list[np.ndarray] = []
+
+    for tr_item in per_trial:
+        starts = tr_item["starts"]
+        xy_w = sliding_window_view(tr_item["xy"], WINDOW_FRAMES, axis=0)[starts]
         # sliding_window_view appends window dim at the end -> (W, J, 2, 60); move to (W, 60, J, 2)
         xy_w = np.moveaxis(xy_w, -1, 1).copy()
-        vm_w = np.moveaxis(sliding_window_view(vm_t, WINDOW_FRAMES, axis=0)[starts], -1, 1).copy()
-        imp_w = np.moveaxis(sliding_window_view(imp_t, WINDOW_FRAMES, axis=0)[starts], -1, 1).copy()
-        conf_w = np.moveaxis(sliding_window_view(conf_t, WINDOW_FRAMES, axis=0)[starts], -1, 1).copy()
+        vm_w = np.moveaxis(sliding_window_view(tr_item["valid_mask"], WINDOW_FRAMES, axis=0)[starts], -1, 1).copy()
+        imp_w = np.moveaxis(sliding_window_view(tr_item["imputed_mask"], WINDOW_FRAMES, axis=0)[starts], -1, 1).copy()
+        conf_w = np.moveaxis(sliding_window_view(tr_item["conf"], WINDOW_FRAMES, axis=0)[starts], -1, 1).copy()
 
         # Re-verify strict no-zero-fill invariant on NaN positions
         xy_w[~vm_w] = np.nan
 
-        fog_w = sliding_window_view(fog_t, WINDOW_FRAMES)[starts]
+        fog_w = sliding_window_view(tr_item["y_fog"], WINDOW_FRAMES)[starts]
         fog_frac = fog_w.mean(axis=1).astype(np.float32)
         y_w = (fog_frac >= 0.5).astype(np.int8)
 
@@ -171,13 +218,13 @@ def load_track_dataset(
         conf_windows.append(conf_w)
         y_list.append(y_w)
         fog_frac_list.append(fog_frac)
-        subj_list.append(np.full(nw, sid, dtype=np.int32))
-        tidx_list.append(np.full(nw, t_idx, dtype=np.int32))
-        tname_list.extend([t_name] * nw)
-        clean_list.append(np.full(nw, is_clean, dtype=bool))
+        subj_list.append(np.full(nw, tr_item["subject_id"], dtype=np.int32))
+        tidx_list.append(np.full(nw, tr_item["trial_idx"], dtype=np.int32))
+        tname_list.extend([tr_item["trial_name"]] * nw)
+        clean_list.append(np.full(nw, tr_item["in_clean68"], dtype=bool))
         wstart_list.append(starts)
         wend_list.append(starts + WINDOW_FRAMES)
-        usable_list.append(usable)
+        usable_list.append(tr_item["usable"])
 
     return WindowedPoseDataset(
         track_id=track_id,
@@ -197,6 +244,64 @@ def load_track_dataset(
         win_start=np.concatenate(wstart_list, axis=0),
         win_end=np.concatenate(wend_list, axis=0),
         usable_flag=np.concatenate(usable_list, axis=0),
+        trials_meta=trials_meta,
+    )
+
+
+def load_trial_dataset(
+    data_dir: str | Path,
+    track_id: str,
+    input_variant: str = "clean_causal",
+    cohort: str = "clean68",
+) -> FullTrialPoseDataset:
+    """Load full uncropped 30Hz trials with aligned window metadata for sequence evaluation."""
+    joint_names, per_trial, trials_meta = _load_raw_bundle(data_dir, track_id, input_variant, cohort)
+
+    trials: list[dict[str, Any]] = []
+    y_list: list[np.ndarray] = []
+    subj_list: list[np.ndarray] = []
+
+    for tr_item in per_trial:
+        starts = tr_item["starts"]
+        vm_t = tr_item["valid_mask"].copy()
+        xy_t = tr_item["xy"].copy()
+        xy_t[~vm_t] = np.nan
+
+        fog_w = sliding_window_view(tr_item["y_fog"], WINDOW_FRAMES)[starts]
+        fog_frac = fog_w.mean(axis=1).astype(np.float32)
+        win_y = (fog_frac >= 0.5).astype(np.int8)
+
+        trials.append(
+            {
+                "trial_name": tr_item["trial_name"],
+                "trial_idx": tr_item["trial_idx"],
+                "subject_id": tr_item["subject_id"],
+                "in_clean68": tr_item["in_clean68"],
+                "fps": tr_item["fps"],
+                "n_frames": tr_item["n_frames"],
+                "xy": xy_t,
+                "valid_mask": vm_t,
+                "imputed_mask": tr_item["imputed_mask"].copy(),
+                "conf": tr_item["conf"].copy(),
+                "inside_imu_mask": tr_item["inside_imu_mask"].copy(),
+                "y_fog": tr_item["y_fog"].astype(np.int8),
+                "win_start": starts.astype(np.int32),
+                "win_end": (starts + WINDOW_FRAMES).astype(np.int32),
+                "win_y": win_y,
+                "win_usable": tr_item["usable"].copy(),
+            }
+        )
+        y_list.append(win_y)
+        subj_list.append(np.full(len(starts), tr_item["subject_id"], dtype=np.int32))
+
+    return FullTrialPoseDataset(
+        track_id=track_id,
+        input_variant=input_variant,
+        cohort=cohort,
+        joint_names=joint_names,
+        trials=trials,
+        y=np.concatenate(y_list, axis=0),
+        subject_id=np.concatenate(subj_list, axis=0),
         trials_meta=trials_meta,
     )
 

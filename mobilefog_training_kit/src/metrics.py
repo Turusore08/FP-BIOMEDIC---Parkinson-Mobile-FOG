@@ -151,8 +151,13 @@ def _extract_segments(mask: np.ndarray) -> list[tuple[int, int]]:
     return [(int(s), int(e)) for s, e in zip(starts, ends)]
 
 
-def compute_episode_metrics(df_oof: pd.DataFrame, trials_meta: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Reconstruct frame-level probabilities inside IMU mask and compute episode + Ward metrics."""
+def _compute_episode_metrics_core(
+    df_oof: pd.DataFrame,
+    trials_meta: dict[str, dict[str, Any]],
+    *,
+    frame_probs_by_trial: dict[str, np.ndarray] | None = None,
+) -> dict[str, Any]:
+    """Compute episode + Ward metrics inside IMU mask using window-averaged or native 30Hz frame probs."""
     n_true = 0
     n_pred = 0
     detected = 0
@@ -165,7 +170,8 @@ def compute_episode_metrics(df_oof: pd.DataFrame, trials_meta: dict[str, dict[st
     total_fps = []
 
     for trial_name, g in df_oof.groupby("trial_name", sort=True):
-        meta = trials_meta[str(trial_name)]
+        tname_str = str(trial_name)
+        meta = trials_meta[tname_str]
         n_frames = int(meta["n_frames"])
         fps = float(meta["fps"])
         total_fps.append(fps)
@@ -186,7 +192,13 @@ def compute_episode_metrics(df_oof: pd.DataFrame, trials_meta: dict[str, dict[st
         covered = imu & (prob_cnt > 0)
         y_pred_f = np.zeros(n_frames, dtype=bool)
         if covered.any():
-            y_pred_f[covered] = (prob_sum[covered] / prob_cnt[covered]) >= thresh
+            if frame_probs_by_trial is not None and tname_str in frame_probs_by_trial:
+                f_prob = np.asarray(frame_probs_by_trial[tname_str], dtype=np.float64)
+                if len(f_prob) != n_frames:
+                    raise ValueError(f"Frame prob length mismatch for {tname_str}: {len(f_prob)} != {n_frames}")
+                y_pred_f[covered] = f_prob[covered] >= thresh
+            else:
+                y_pred_f[covered] = (prob_sum[covered] / prob_cnt[covered]) >= thresh
 
         total_nonfog_frames += int((covered & (~y_true_f)).sum())
 
@@ -249,7 +261,22 @@ def compute_episode_metrics(df_oof: pd.DataFrame, trials_meta: dict[str, dict[st
         "fa_per_hour": float(insertion / nonfog_hours) if nonfog_hours > 0 else None,
         "nonfog_hours": float(nonfog_hours),
         "smooth_sec": 0.0,
+        "prob_source": "native_30hz" if frame_probs_by_trial is not None else "window_reconstructed",
     }
+
+
+def compute_episode_metrics(df_oof: pd.DataFrame, trials_meta: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Reconstruct frame-level probabilities inside IMU mask and compute episode + Ward metrics."""
+    return _compute_episode_metrics_core(df_oof, trials_meta, frame_probs_by_trial=None)
+
+
+def compute_frame_episode_metrics(
+    frame_probs_by_trial: dict[str, np.ndarray],
+    df_oof: pd.DataFrame,
+    trials_meta: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Evaluate native 30Hz per-frame probabilities using identical IMU coverage & per-subject thresholds."""
+    return _compute_episode_metrics_core(df_oof, trials_meta, frame_probs_by_trial=frame_probs_by_trial)
 
 
 def _evaluate_cohort_slice(

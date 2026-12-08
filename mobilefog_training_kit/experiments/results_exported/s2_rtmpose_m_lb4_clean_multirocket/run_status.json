@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 134.042,
+  "exp_id": "s2_rtmpose_m_lb4_clean_multirocket",
+  "updated_at_utc": "2026-12-08T07:17:31.928837+00:00"
+}

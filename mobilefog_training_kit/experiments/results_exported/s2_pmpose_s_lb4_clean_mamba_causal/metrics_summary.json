@@ -1,0 +1,129 @@
+{
+  "cohorts": {
+    "clean68": {
+      "cohort": "clean68",
+      "window_oof": {
+        "n_windows": 8002,
+        "n_pos": 1556,
+        "n_neg": 6446,
+        "pos_rate": 0.1944513871532117,
+        "roc_auc": 0.8606509128237194,
+        "pr_auc": 0.7815830891585315,
+        "f1": 0.7079254815282602,
+        "precision": 0.6958410924891372,
+        "recall": 0.7204370179948586,
+        "specificity": 0.9239838659633881,
+        "balanced_accuracy": 0.8222104419791234,
+        "brier_score": 0.10418064821365429,
+        "tp": 1121,
+        "fp": 490,
+        "tn": 5956,
+        "fn": 435
+      },
+      "patient_level": {
+        "total_subjects": 33,
+        "two_class_subjects": 23,
+        "fog_free_subjects": 10,
+        "roc_auc": {
+          "n": 23,
+          "mean": 0.8037719084549393,
+          "std": 0.13960959445700113,
+          "median": 0.8265486725663717,
+          "ci95_low": 0.7426376854164383,
+          "ci95_high": 0.857822912991843
+        },
+        "pr_auc": {
+          "n": 23,
+          "mean": 0.5998817980737683,
+          "std": 0.3101089453416646,
+          "median": 0.6096567409867782,
+          "ci95_low": 0.47000876665447894,
+          "ci95_high": 0.7242411849470795
+        },
+        "f1": {
+          "n": 23,
+          "mean": 0.46159494463474265,
+          "std": 0.3198679710898968,
+          "median": 0.3888888888888889,
+          "ci95_low": 0.3421019885094127,
+          "ci95_high": 0.5876441663692199
+        },
+        "sensitivity": {
+          "n": 23,
+          "mean": 0.5232630285858612,
+          "std": 0.32120671794858113,
+          "median": 0.5384615384615384,
+          "ci95_low": 0.3993453283896221,
+          "ci95_high": 0.6450633523692448
+        },
+        "specificity": {
+          "n": 23,
+          "mean": 0.79456102712501,
+          "std": 0.2753200143262981,
+          "median": 0.9247787610619469,
+          "ci95_low": 0.6875102806866459,
+          "ci95_high": 0.8968398000888478
+        },
+        "fog_free_specificity": {
+          "n": 10,
+          "mean": 0.9884180790960453,
+          "std": 0.019272172019636675,
+          "median": 0.9985875706214689,
+          "ci95_low": 0.9751341807909607,
+          "ci95_high": 0.9977401129943502
+        },
+        "fog_free_fa_rate": {
+          "n": 10,
+          "mean": 0.01158192090395479,
+          "std": 0.019272172019636675,
+          "median": 0.0014124293785310882,
+          "ci95_low": 0.002259887005649719,
+          "ci95_high": 0.02429378531073444
+        }
+      },
+      "episode_level": {
+        "n_true_episodes": 163,
+        "n_pred_episodes": 172,
+        "detected": 72,
+        "deletion": 91,
+        "insertion": 86,
+        "merge": 8,
+        "fragmentation": 16,
+        "event_precision": 0.5,
+        "event_recall": 0.44171779141104295,
+        "event_f1": 0.46905537459283386,
+        "onset_latency_median_sec": 0.3502526908919367,
+        "onset_latency_mean_sec": -3.4682521680503178,
+        "fa_per_hour": 47.55177026470392,
+        "nonfog_hours": 1.8085551709488072,
+        "smooth_sec": 0.0,
+        "prob_source": "window_reconstructed"
+      },
+      "native_frame_episode_level": {
+        "n_true_episodes": 163,
+        "n_pred_episodes": 697,
+        "detected": 90,
+        "deletion": 73,
+        "insertion": 477,
+        "merge": 8,
+        "fragmentation": 46,
+        "event_precision": 0.31563845050215206,
+        "event_recall": 0.5521472392638037,
+        "event_f1": 0.4016634547114312,
+        "onset_latency_median_sec": 0.5337194905473692,
+        "onset_latency_mean_sec": -1.322442323488057,
+        "fa_per_hour": 263.7464467007415,
+        "nonfog_hours": 1.8085551709488072,
+        "smooth_sec": 0.0,
+        "prob_source": "native_30hz"
+      }
+    }
+  },
+  "exp_id": "s2_pmpose_s_lb4_clean_mamba_causal",
+  "track": "pmpose_s_lb4",
+  "input_variant": "clean_causal",
+  "cohort_trained": "clean68",
+  "model": "mamba_causal",
+  "completed_folds": 33,
+  "total_folds": 33
+}

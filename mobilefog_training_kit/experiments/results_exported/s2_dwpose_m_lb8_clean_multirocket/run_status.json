@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 128.876,
+  "exp_id": "s2_dwpose_m_lb8_clean_multirocket",
+  "updated_at_utc": "2026-12-08T07:17:19.811155+00:00"
+}

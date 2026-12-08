@@ -1,5 +1,5 @@
 schema_version: 1.1.0
-updated_at_utc: '2026-12-08T03:57:21.402548+00:00'
+updated_at_utc: '2026-12-08T07:43:02.882315+00:00'
 experiments:
 - exp_id: p000_setup_modal_env
   patch_id: p000.1_yaml_tracking
@@ -1080,3 +1080,427 @@ experiments:
     clean68_patient_pr_auc_mean: 0.5741968297773761
     clean68_episode_f1: 0.5746445497630333
   yaml_file: s1_yolo26n_lb4_raw_lightgbm/experiment.yaml
+- exp_id: s2_dwpose_m_lb8_clean_mamba_bi
+  patch_id: s2_dwpose_m_lb8_clean_mamba_bi.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T07:02:59.905827+00:00'
+  updated_at_utc: '2026-12-08T07:42:47.672323+00:00'
+  changes_from_parent:
+  - track=dwpose_m_lb8, input=clean_causal, cohort=clean68, model=mamba_bi
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 6
+    elapsed_sec: 2224.035
+  metrics_headline:
+    clean68_window_pr_auc: 0.7734530860176133
+    clean68_window_roc_auc: 0.9098477902639049
+    clean68_window_f1: 0.7118539151965336
+    clean68_patient_pr_auc_mean: 0.5941272196869036
+    clean68_episode_f1: 0.542015329442374
+    clean68_native_episode_f1: 0.507312485304491
+    clean68_native_fa_per_hour: 114.45600517201989
+  yaml_file: s2_dwpose_m_lb8_clean_mamba_bi/experiment.yaml
+- exp_id: s2_dwpose_m_lb8_clean_msgcn_acausal
+  patch_id: s2_dwpose_m_lb8_clean_msgcn_acausal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T06:04:11.796222+00:00'
+  updated_at_utc: '2026-12-08T07:19:13.338972+00:00'
+  changes_from_parent:
+  - track=dwpose_m_lb8, input=clean_causal, cohort=clean68, model=msgcn_acausal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 3326.815
+  metrics_headline:
+    clean68_window_pr_auc: 0.6890659585248046
+    clean68_window_roc_auc: 0.9049661235480525
+    clean68_window_f1: 0.7079145728643216
+    clean68_patient_pr_auc_mean: 0.5664287047211252
+    clean68_episode_f1: 0.4990248167327998
+    clean68_native_episode_f1: 0.4705466749094763
+    clean68_native_fa_per_hour: 40.36371196887658
+  yaml_file: s2_dwpose_m_lb8_clean_msgcn_acausal/experiment.yaml
+- exp_id: s2_dwpose_m_lb8_clean_msgcn_causal
+  patch_id: s2_dwpose_m_lb8_clean_msgcn_causal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:26:49.683117+00:00'
+  updated_at_utc: '2026-12-08T07:18:51.182377+00:00'
+  changes_from_parent:
+  - track=dwpose_m_lb8, input=clean_causal, cohort=clean68, model=msgcn_causal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 3337.688
+  metrics_headline:
+    clean68_window_pr_auc: 0.7457991735518391
+    clean68_window_roc_auc: 0.8918703295002899
+    clean68_window_f1: 0.6515397082658023
+    clean68_patient_pr_auc_mean: 0.5563988678239545
+    clean68_episode_f1: 0.4408729688055984
+    clean68_native_episode_f1: 0.4589770290964778
+    clean68_native_fa_per_hour: 174.725109344726
+  yaml_file: s2_dwpose_m_lb8_clean_msgcn_causal/experiment.yaml
+- exp_id: s2_dwpose_m_lb8_clean_mstcn_acausal
+  patch_id: s2_dwpose_m_lb8_clean_mstcn_acausal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:08:40.719933+00:00'
+  updated_at_utc: '2026-12-08T07:18:27.685451+00:00'
+  changes_from_parent:
+  - track=dwpose_m_lb8, input=clean_causal, cohort=clean68, model=mstcn_acausal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 999.97
+  metrics_headline:
+    clean68_window_pr_auc: 0.7122719953301675
+    clean68_window_roc_auc: 0.8813509125046761
+    clean68_window_f1: 0.7645376549094376
+    clean68_patient_pr_auc_mean: 0.6121802876466305
+    clean68_episode_f1: 0.43214110730034294
+    clean68_native_episode_f1: 0.3980661412204437
+    clean68_native_fa_per_hour: 65.2454522236635
+  yaml_file: s2_dwpose_m_lb8_clean_mstcn_acausal/experiment.yaml
+- exp_id: s2_dwpose_m_lb8_clean_mstcn_causal
+  patch_id: s2_dwpose_m_lb8_clean_mstcn_causal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:08:34.091122+00:00'
+  updated_at_utc: '2026-12-08T07:17:35.860735+00:00'
+  changes_from_parent:
+  - track=dwpose_m_lb8, input=clean_causal, cohort=clean68, model=mstcn_causal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 1033.983
+  metrics_headline:
+    clean68_window_pr_auc: 0.7385342015837688
+    clean68_window_roc_auc: 0.905449374953639
+    clean68_window_f1: 0.7183698296836983
+    clean68_patient_pr_auc_mean: 0.5426273892219787
+    clean68_episode_f1: 0.4183111289191626
+    clean68_native_episode_f1: 0.3837695657798284
+    clean68_native_fa_per_hour: 197.395139354643
+  yaml_file: s2_dwpose_m_lb8_clean_mstcn_causal/experiment.yaml
+- exp_id: s2_dwpose_m_lb8_clean_multirocket
+  patch_id: s2_dwpose_m_lb8_clean_multirocket.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:08:31.024097+00:00'
+  updated_at_utc: '2026-12-08T07:17:19.813160+00:00'
+  changes_from_parent:
+  - track=dwpose_m_lb8, input=clean_causal, cohort=clean68, model=multirocket
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 128.876
+  metrics_headline:
+    clean68_window_pr_auc: 0.7838308515099004
+    clean68_window_roc_auc: 0.9213466712183559
+    clean68_window_f1: 0.7468193384223919
+    clean68_patient_pr_auc_mean: 0.6011454618695602
+    clean68_episode_f1: 0.5555369758789348
+  yaml_file: s2_dwpose_m_lb8_clean_multirocket/experiment.yaml
+- exp_id: s2_pmpose_s_lb4_clean_mamba_bi
+  patch_id: s2_pmpose_s_lb4_clean_mamba_bi.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T06:46:11.713946+00:00'
+  updated_at_utc: '2026-12-08T07:34:45.396445+00:00'
+  changes_from_parent:
+  - track=pmpose_s_lb4, input=clean_causal, cohort=clean68, model=mamba_bi
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 13
+    elapsed_sec: 2767.209
+  metrics_headline:
+    clean68_window_pr_auc: 0.7922064050743308
+    clean68_window_roc_auc: 0.8595434824569868
+    clean68_window_f1: 0.7237087741132545
+    clean68_patient_pr_auc_mean: 0.6270151584928301
+    clean68_episode_f1: 0.4675324675324675
+    clean68_native_episode_f1: 0.43653705062362436
+    clean68_native_fa_per_hour: 109.4796571210625
+  yaml_file: s2_pmpose_s_lb4_clean_mamba_bi/experiment.yaml
+- exp_id: s2_pmpose_s_lb4_clean_mamba_causal
+  patch_id: s2_pmpose_s_lb4_clean_mamba_causal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T06:24:06.734108+00:00'
+  updated_at_utc: '2026-12-08T07:19:25.257549+00:00'
+  changes_from_parent:
+  - track=pmpose_s_lb4, input=clean_causal, cohort=clean68, model=mamba_causal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 2988.022
+  metrics_headline:
+    clean68_window_pr_auc: 0.7815830891585315
+    clean68_window_roc_auc: 0.8606509128237194
+    clean68_window_f1: 0.7079254815282602
+    clean68_patient_pr_auc_mean: 0.5998817980737683
+    clean68_episode_f1: 0.46905537459283386
+    clean68_native_episode_f1: 0.4016634547114312
+    clean68_native_fa_per_hour: 263.7464467007415
+  yaml_file: s2_pmpose_s_lb4_clean_mamba_causal/experiment.yaml
+- exp_id: s2_pmpose_s_lb4_clean_msgcn_acausal
+  patch_id: s2_pmpose_s_lb4_clean_msgcn_acausal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T06:07:23.624666+00:00'
+  updated_at_utc: '2026-12-08T07:20:09.647166+00:00'
+  changes_from_parent:
+  - track=pmpose_s_lb4, input=clean_causal, cohort=clean68, model=msgcn_acausal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 2118.693
+  metrics_headline:
+    clean68_window_pr_auc: 0.7084305449691122
+    clean68_window_roc_auc: 0.8970885872508567
+    clean68_window_f1: 0.7011749761829152
+    clean68_patient_pr_auc_mean: 0.6033551147559956
+    clean68_episode_f1: 0.47860768672951415
+    clean68_native_episode_f1: 0.4967025132196542
+    clean68_native_fa_per_hour: 53.63397343809628
+  yaml_file: s2_pmpose_s_lb4_clean_msgcn_acausal/experiment.yaml
+- exp_id: s2_pmpose_s_lb4_clean_msgcn_causal
+  patch_id: s2_pmpose_s_lb4_clean_msgcn_causal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:26:50.436211+00:00'
+  updated_at_utc: '2026-12-08T07:18:50.527173+00:00'
+  changes_from_parent:
+  - track=pmpose_s_lb4, input=clean_causal, cohort=clean68, model=msgcn_causal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 2031.398
+  metrics_headline:
+    clean68_window_pr_auc: 0.5640308779772312
+    clean68_window_roc_auc: 0.8531663984041437
+    clean68_window_f1: 0.5909534656687276
+    clean68_patient_pr_auc_mean: 0.5227237780620012
+    clean68_episode_f1: 0.3919774365402695
+    clean68_native_episode_f1: 0.42928700841948203
+    clean68_native_fa_per_hour: 177.48974715081346
+  yaml_file: s2_pmpose_s_lb4_clean_msgcn_causal/experiment.yaml
+- exp_id: s2_pmpose_s_lb4_clean_mstcn_acausal
+  patch_id: s2_pmpose_s_lb4_clean_mstcn_acausal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:26:08.747632+00:00'
+  updated_at_utc: '2026-12-08T07:18:16.243969+00:00'
+  changes_from_parent:
+  - track=pmpose_s_lb4, input=clean_causal, cohort=clean68, model=mstcn_acausal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 956.503
+  metrics_headline:
+    clean68_window_pr_auc: 0.8002102572174443
+    clean68_window_roc_auc: 0.9306348788870481
+    clean68_window_f1: 0.7525898842169408
+    clean68_patient_pr_auc_mean: 0.6210603540291909
+    clean68_episode_f1: 0.4567993058138093
+    clean68_native_episode_f1: 0.45609507640067914
+    clean68_native_fa_per_hour: 58.61032148905366
+  yaml_file: s2_pmpose_s_lb4_clean_mstcn_acausal/experiment.yaml
+- exp_id: s2_pmpose_s_lb4_clean_mstcn_causal
+  patch_id: s2_pmpose_s_lb4_clean_mstcn_causal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:08:34.954233+00:00'
+  updated_at_utc: '2026-12-08T07:17:35.651686+00:00'
+  changes_from_parent:
+  - track=pmpose_s_lb4, input=clean_causal, cohort=clean68, model=mstcn_causal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 1041.75
+  metrics_headline:
+    clean68_window_pr_auc: 0.6535519153601823
+    clean68_window_roc_auc: 0.8671334308277507
+    clean68_window_f1: 0.7328918322295805
+    clean68_patient_pr_auc_mean: 0.5930899212107726
+    clean68_episode_f1: 0.43474041727316837
+    clean68_native_episode_f1: 0.39823532394651884
+    clean68_native_fa_per_hour: 160.90192031428884
+  yaml_file: s2_pmpose_s_lb4_clean_mstcn_causal/experiment.yaml
+- exp_id: s2_pmpose_s_lb4_clean_multirocket
+  patch_id: s2_pmpose_s_lb4_clean_multirocket.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:08:31.531049+00:00'
+  updated_at_utc: '2026-12-08T07:17:18.408992+00:00'
+  changes_from_parent:
+  - track=pmpose_s_lb4, input=clean_causal, cohort=clean68, model=multirocket
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 128.819
+  metrics_headline:
+    clean68_window_pr_auc: 0.777202129337789
+    clean68_window_roc_auc: 0.9155117619424014
+    clean68_window_f1: 0.7618147448015122
+    clean68_patient_pr_auc_mean: 0.6200764505159885
+    clean68_episode_f1: 0.5709173022027182
+  yaml_file: s2_pmpose_s_lb4_clean_multirocket/experiment.yaml
+- exp_id: s2_pmpose_s_lb4_raw_multirocket
+  patch_id: s2_pmpose_s_lb4_raw_multirocket.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:08:33.943096+00:00'
+  updated_at_utc: '2026-12-08T07:17:32.791693+00:00'
+  changes_from_parent:
+  - track=pmpose_s_lb4, input=raw_mask, cohort=clean68, model=multirocket
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 108.325
+  metrics_headline:
+    clean68_window_pr_auc: 0.7701722271745095
+    clean68_window_roc_auc: 0.9142833940978524
+    clean68_window_f1: 0.7575468700349539
+    clean68_patient_pr_auc_mean: 0.6135924500586138
+    clean68_episode_f1: 0.5706569840009078
+  yaml_file: s2_pmpose_s_lb4_raw_multirocket/experiment.yaml
+- exp_id: s2_rtmpose_m_lb4_clean_mamba_causal
+  patch_id: s2_rtmpose_m_lb4_clean_mamba_causal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T06:43:32.113418+00:00'
+  updated_at_utc: '2026-12-08T07:24:50.117816+00:00'
+  changes_from_parent:
+  - track=rtmpose_m_lb4, input=clean_causal, cohort=clean68, model=mamba_causal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 22
+    elapsed_sec: 2387.409
+  metrics_headline:
+    clean68_window_pr_auc: 0.7819508728019265
+    clean68_window_roc_auc: 0.8714985958092023
+    clean68_window_f1: 0.7004036013660354
+    clean68_patient_pr_auc_mean: 0.6218613540296128
+    clean68_episode_f1: 0.5244228734988489
+    clean68_native_episode_f1: 0.3885611695306489
+    clean68_native_fa_per_hour: 357.19120454649686
+  yaml_file: s2_rtmpose_m_lb4_clean_mamba_causal/experiment.yaml
+- exp_id: s2_rtmpose_m_lb4_clean_mstcn_acausal
+  patch_id: s2_rtmpose_m_lb4_clean_mstcn_acausal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:26:48.115251+00:00'
+  updated_at_utc: '2026-12-08T07:18:09.327549+00:00'
+  changes_from_parent:
+  - track=rtmpose_m_lb4, input=clean_causal, cohort=clean68, model=mstcn_acausal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 1067.913
+  metrics_headline:
+    clean68_window_pr_auc: 0.762948756885573
+    clean68_window_roc_auc: 0.9107131961233007
+    clean68_window_f1: 0.7263125194159676
+    clean68_patient_pr_auc_mean: 0.6082547675478793
+    clean68_episode_f1: 0.45328248433669294
+    clean68_native_episode_f1: 0.4592951579305361
+    clean68_native_fa_per_hour: 45.89298758105146
+  yaml_file: s2_rtmpose_m_lb4_clean_mstcn_acausal/experiment.yaml
+- exp_id: s2_rtmpose_m_lb4_clean_mstcn_causal
+  patch_id: s2_rtmpose_m_lb4_clean_mstcn_causal.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:08:40.612036+00:00'
+  updated_at_utc: '2026-12-08T07:18:38.919809+00:00'
+  changes_from_parent:
+  - track=rtmpose_m_lb4, input=clean_causal, cohort=clean68, model=mstcn_causal
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 1029.341
+  metrics_headline:
+    clean68_window_pr_auc: 0.7486929520342035
+    clean68_window_roc_auc: 0.8767947201468878
+    clean68_window_f1: 0.7036700030330604
+    clean68_patient_pr_auc_mean: 0.5619637555081726
+    clean68_episode_f1: 0.4140879651187402
+    clean68_native_episode_f1: 0.4013932467831544
+    clean68_native_fa_per_hour: 187.44244325272822
+  yaml_file: s2_rtmpose_m_lb4_clean_mstcn_causal/experiment.yaml
+- exp_id: s2_rtmpose_m_lb4_clean_multirocket
+  patch_id: s2_rtmpose_m_lb4_clean_multirocket.0
+  parent_exp_id: stage1_48run_benchmark
+  stage: stage2
+  status: completed
+  created_at_utc: '2026-12-08T05:08:33.536737+00:00'
+  updated_at_utc: '2026-12-08T07:17:31.930152+00:00'
+  changes_from_parent:
+  - track=rtmpose_m_lb4, input=clean_causal, cohort=clean68, model=multirocket
+  progress:
+    total_folds: 33
+    completed_folds: 33
+    remaining_folds: 0
+    resumed_count: 33
+    elapsed_sec: 134.042
+  metrics_headline:
+    clean68_window_pr_auc: 0.8033843898052122
+    clean68_window_roc_auc: 0.9213635207103187
+    clean68_window_f1: 0.7784932388924662
+    clean68_patient_pr_auc_mean: 0.6191372902031818
+    clean68_episode_f1: 0.5784801706539442
+  yaml_file: s2_rtmpose_m_lb4_clean_multirocket/experiment.yaml
