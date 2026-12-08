@@ -1,0 +1,120 @@
+schema_version: "1.1.0"
+stage: "stage1b"
+description: >
+  Blok A (24 complementary clean68 LOSO runs: 20 CPU tabular + 4 GPU T4 CausalConvGRU) to complete
+  symmetric 6-tracker x model comparisons and raw_mask vs clean_causal ablations (total 48 runs).
+
+defaults:
+  cohort: "clean68"
+  seed: 42
+  folds: "all"
+  epochs: 30
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 10
+  commit_every_epochs: 5
+
+runs:
+  # === 20 CPU Tabular Runs ===
+  - exp_id: s1_dwpose_m_lb8_clean_catboost
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: catboost
+  - exp_id: s1_dwpose_m_lb8_raw_catboost
+    track: dwpose_m_lb8
+    input_variant: raw_mask
+    model: catboost
+  - exp_id: s1_pmpose_s_lb4_clean_catboost
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: catboost
+  - exp_id: s1_pmpose_s_lb4_raw_catboost
+    track: pmpose_s_lb4
+    input_variant: raw_mask
+    model: catboost
+  - exp_id: s1_rtmpose_m_lb4_raw_catboost
+    track: rtmpose_m_lb4
+    input_variant: raw_mask
+    model: catboost
+  - exp_id: s1_dwpose_m_lb4_clean_catboost
+    track: dwpose_m_lb4
+    input_variant: clean_causal
+    model: catboost
+  - exp_id: s1_rtmpose_tiny_lb4_clean_catboost
+    track: rtmpose_tiny_lb4
+    input_variant: clean_causal
+    model: catboost
+  - exp_id: s1_yolo26n_lb4_clean_catboost
+    track: yolo26n_lb4
+    input_variant: clean_causal
+    model: catboost
+
+  - exp_id: s1_dwpose_m_lb8_clean_xgboost
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: xgboost
+  - exp_id: s1_pmpose_s_lb4_clean_xgboost
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: xgboost
+  - exp_id: s1_rtmpose_tiny_lb4_clean_xgboost
+    track: rtmpose_tiny_lb4
+    input_variant: clean_causal
+    model: xgboost
+
+  - exp_id: s1_dwpose_m_lb8_clean_logreg
+    track: dwpose_m_lb8
+    input_variant: clean_causal
+    model: logreg
+  - exp_id: s1_dwpose_m_lb4_clean_logreg
+    track: dwpose_m_lb4
+    input_variant: clean_causal
+    model: logreg
+  - exp_id: s1_pmpose_s_lb4_clean_logreg
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: logreg
+  - exp_id: s1_rtmpose_tiny_lb4_clean_logreg
+    track: rtmpose_tiny_lb4
+    input_variant: clean_causal
+    model: logreg
+  - exp_id: s1_yolo26n_lb4_clean_logreg
+    track: yolo26n_lb4
+    input_variant: clean_causal
+    model: logreg
+
+  - exp_id: s1_pmpose_s_lb4_raw_lightgbm
+    track: pmpose_s_lb4
+    input_variant: raw_mask
+    model: lightgbm
+  - exp_id: s1_rtmpose_tiny_lb4_raw_lightgbm
+    track: rtmpose_tiny_lb4
+    input_variant: raw_mask
+    model: lightgbm
+  - exp_id: s1_dwpose_m_lb4_raw_lightgbm
+    track: dwpose_m_lb4
+    input_variant: raw_mask
+    model: lightgbm
+  - exp_id: s1_yolo26n_lb4_raw_lightgbm
+    track: yolo26n_lb4
+    input_variant: raw_mask
+    model: lightgbm
+
+  # === 4 GPU T4 CausalConvGRU Runs ===
+  - exp_id: s1_pmpose_s_lb4_clean_causal_conv_gru
+    track: pmpose_s_lb4
+    input_variant: clean_causal
+    model: causal_conv_gru
+  - exp_id: s1_dwpose_m_lb4_clean_causal_conv_gru
+    track: dwpose_m_lb4
+    input_variant: clean_causal
+    model: causal_conv_gru
+  - exp_id: s1_rtmpose_tiny_lb4_clean_causal_conv_gru
+    track: rtmpose_tiny_lb4
+    input_variant: clean_causal
+    model: causal_conv_gru
+  - exp_id: s1_yolo26n_lb4_clean_causal_conv_gru
+    track: yolo26n_lb4
+    input_variant: clean_causal
+    model: causal_conv_gru

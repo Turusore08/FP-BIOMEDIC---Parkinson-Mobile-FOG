@@ -1,0 +1,13 @@
+exp_id: s1_dwpose_m_lb8_raw_catboost
+patches:
+- patch_id: s1_dwpose_m_lb8_raw_catboost.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-08T03:47:24.009604+00:00'
+  summary: LOSO benchmark on track=dwpose_m_lb8, input=raw_mask, cohort=clean68, model=catboost.
+  reason: Recorded training execution config.
+  changes:
+  - Run catboost on dwpose_m_lb8 (raw_mask, clean68) folds=all
+  extra:
+    epochs: null
+    resume: true
+updated_at_utc: '2026-12-08T03:47:24.009604+00:00'

@@ -1,0 +1,29 @@
+{
+  "raw_episode_f1": 0.5941481416395747,
+  "pp_episode_f1": 0.6172515281865519,
+  "delta_episode_f1": 0.02310338654697719,
+  "raw_ep_precision": 0.5872340425531914,
+  "pp_ep_precision": 0.6484018264840182,
+  "raw_ep_recall": 0.6012269938650306,
+  "pp_ep_recall": 0.588957055214724,
+  "raw_fa_per_hour": 53.63397343809628,
+  "pp_fa_per_hour": 42.57542221374653,
+  "fa_reduction_pct": 20.61855670103093,
+  "raw_onset_latency_median_sec": -0.30021686006265236,
+  "pp_onset_latency_median_sec": 0.0,
+  "pp_ward_detected": 96,
+  "pp_ward_deletion": 67,
+  "pp_ward_insertion": 77,
+  "pp_ward_merge": 7,
+  "pp_ward_fragmentation": 27,
+  "raw_fog_free_spec_mean": 0.9915966386554622,
+  "pp_fog_free_spec_mean": 0.9950202303143479,
+  "mode_params": {
+    "smooth_sec": 0.03,
+    "thr_delta": 0.05,
+    "thr_off_ratio": 1.0,
+    "merge_gap_sec": 0.0,
+    "min_dur_sec": 0.0,
+    "fold_agreement": "32/33"
+  }
+}

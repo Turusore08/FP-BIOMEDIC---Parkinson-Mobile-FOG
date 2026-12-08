@@ -140,6 +140,23 @@ def rebuild_registry_modal() -> dict[str, Any]:
     }
 
 
+@app.function(
+    image=cpu_tabular_image,
+    volumes={VOL_MOUNT: vol},
+    cpu=4.0,
+    memory=8192,
+    timeout=900,
+)
+def run_postprocess_all_modal() -> dict[str, Any]:
+    from src.artifacts import commit_volume
+    from src.postprocess import run_all_postprocess_and_ensembles
+
+    vol.reload()
+    res = run_all_postprocess_and_ensembles(DATA_DIR, RUNS_DIR)
+    commit_volume(vol)
+    return res
+
+
 def _run_batch(batch_file: Path, *, max_cpu: int, max_gpu: int, resume: bool) -> None:
     import yaml
 
@@ -279,14 +296,20 @@ def main(
     resume: bool = True,
     patch_id: str = "",
     setup_volume: bool = False,
+    run_postprocess: bool = False,
     batch_file: str = "",
     max_cpu: int = 6,
     max_gpu: int = 4,
 ) -> None:
     if setup_volume:
         upload_kit_resources(vol)
-        if not exp_id and not batch_file:
+        if not exp_id and not batch_file and not run_postprocess:
             return
+
+    if run_postprocess:
+        pp_res = run_postprocess_all_modal.remote()
+        print("MODAL_POSTPROCESS_DONE " + json.dumps(pp_res, indent=2), flush=True)
+        return
 
     if batch_file:
         _run_batch(Path(batch_file), max_cpu=max_cpu, max_gpu=max_gpu, resume=resume)

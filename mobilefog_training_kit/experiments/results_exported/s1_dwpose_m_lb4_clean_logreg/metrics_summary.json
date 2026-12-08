@@ -1,0 +1,110 @@
+{
+  "cohorts": {
+    "clean68": {
+      "cohort": "clean68",
+      "window_oof": {
+        "n_windows": 8002,
+        "n_pos": 1556,
+        "n_neg": 6446,
+        "pos_rate": 0.1944513871532117,
+        "roc_auc": 0.9351167938986096,
+        "pr_auc": 0.8227415151141446,
+        "f1": 0.724390243902439,
+        "precision": 0.6890951276102089,
+        "recall": 0.7634961439588689,
+        "specificity": 0.9168476574619919,
+        "balanced_accuracy": 0.8401719007104305,
+        "brier_score": 0.08395166177440057,
+        "tp": 1188,
+        "fp": 536,
+        "tn": 5910,
+        "fn": 368
+      },
+      "patient_level": {
+        "total_subjects": 33,
+        "two_class_subjects": 23,
+        "fog_free_subjects": 10,
+        "roc_auc": {
+          "n": 23,
+          "mean": 0.8196380550532435,
+          "std": 0.10019040686588794,
+          "median": 0.805414551607445,
+          "ci95_low": 0.7788263195465315,
+          "ci95_high": 0.8580903775048178
+        },
+        "pr_auc": {
+          "n": 23,
+          "mean": 0.5725979566768338,
+          "std": 0.3373641758718703,
+          "median": 0.6073030644832762,
+          "ci95_low": 0.42711538758043505,
+          "ci95_high": 0.7068684170508884
+        },
+        "f1": {
+          "n": 23,
+          "mean": 0.4812625375842163,
+          "std": 0.33143076197363885,
+          "median": 0.44,
+          "ci95_low": 0.3486126315999979,
+          "ci95_high": 0.6126069870948329
+        },
+        "sensitivity": {
+          "n": 23,
+          "mean": 0.5842247061974619,
+          "std": 0.34137072493158516,
+          "median": 0.6923076923076923,
+          "ci95_low": 0.452241800623372,
+          "ci95_high": 0.7101695518184195
+        },
+        "specificity": {
+          "n": 23,
+          "mean": 0.7708582484504242,
+          "std": 0.23181699811378334,
+          "median": 0.8387096774193549,
+          "ci95_low": 0.6802919284133502,
+          "ci95_high": 0.8581600518146502
+        },
+        "fog_free_specificity": {
+          "n": 10,
+          "mean": 0.9926553672316384,
+          "std": 0.013915595632324793,
+          "median": 1.0,
+          "ci95_low": 0.9838983050847459,
+          "ci95_high": 0.9985875706214689
+        },
+        "fog_free_fa_rate": {
+          "n": 10,
+          "mean": 0.007344632768361581,
+          "std": 0.013915595632324794,
+          "median": 0.0,
+          "ci95_low": 0.0013771186440678022,
+          "ci95_high": 0.016101694915254226
+        }
+      },
+      "episode_level": {
+        "n_true_episodes": 163,
+        "n_pred_episodes": 292,
+        "detected": 92,
+        "deletion": 71,
+        "insertion": 160,
+        "merge": 8,
+        "fragmentation": 23,
+        "event_precision": 0.4520547945205479,
+        "event_recall": 0.5644171779141104,
+        "event_f1": 0.5020256304257957,
+        "onset_latency_median_sec": -0.3168955814081825,
+        "onset_latency_mean_sec": -1.7570694904503497,
+        "fa_per_hour": 88.46840979479798,
+        "nonfog_hours": 1.8085551709488072,
+        "smooth_sec": 0.0
+      }
+    }
+  },
+  "exp_id": "s1_dwpose_m_lb4_clean_logreg",
+  "track": "dwpose_m_lb4",
+  "input_variant": "clean_causal",
+  "cohort_trained": "clean68",
+  "model": "logreg",
+  "completed_folds": 33,
+  "total_folds": 33
+}
