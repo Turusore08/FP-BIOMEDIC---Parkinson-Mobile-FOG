@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 1315.907,
+  "exp_id": "s1_dwpose_m_lb8_clean_light_stgcn",
+  "updated_at_utc": "2026-12-07T18:17:37.892730+00:00"
+}

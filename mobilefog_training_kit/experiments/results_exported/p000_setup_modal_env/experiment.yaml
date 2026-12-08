@@ -1,0 +1,111 @@
+schema_version: "1.1.0"
+exp_id: "p000_setup_modal_env"
+patch_id: "p000.1_yaml_tracking"
+parent_exp_id: null
+stage: "setup"
+status: "completed"
+created_at_utc: "2026-12-07T12:18:00.620635+00:00"
+updated_at_utc: "2026-12-07T14:15:00+00:00"
+
+objective: >
+  Package the frozen 30Hz multi-tracker pose dataset (6 pose candidates across 71 videos / 35 subjects,
+  both raw+mask and causal light clean variants), build cached CPU and GPU Modal images on workspaceFAH,
+  and initialize structured YAML experiment and patch progress tracking.
+
+changes_from_parent:
+  - "Initial setup baseline for Modal classifier benchmark."
+
+dataset:
+  bundle_version: "1.0.0"
+  volume_name: "mobilefog-classifier-vol"
+  remote_data_dir: "/vol/data"
+  size_mb: 125.11
+  bundle_files: 11
+  tracks:
+    - "rtmpose_m_lb4"
+    - "rtmpose_tiny_lb4"
+    - "dwpose_m_lb4"
+    - "dwpose_m_lb8"
+    - "pmpose_s_lb4"
+    - "yolo26n_lb4"
+  sample_rate_hz: 30
+  window_sec: 2
+  stride_sec: 1
+  window_frames: 60
+  stride_frames: 30
+  zero_fill: false
+  normalization: "hip_free_patientlock_bbox_bottom_center"
+  cohorts:
+    clean68:
+      videos: 68
+      subjects: 33
+      excluded_videos:
+        - "PDFE15_1"
+        - "PDFE24_1"
+        - "PDFE27_3"
+      retained_from_subj27:
+        - "PDFE27_1"
+        - "PDFE27_2"
+      windows: 8002
+      fog_windows: 1556
+      episodes: 163
+    full71:
+      videos: 71
+      subjects: 35
+      windows: 8356
+      fog_windows: 1589
+      episodes: 173
+
+model:
+  family: "infrastructure"
+  hardware:
+    cpu_image: "cpu_tabular_image (Python 3.11, lightgbm 4.5.0, xgboost 2.1.2, catboost 1.2.7, sklearn 1.5.2)"
+    gpu_image: "gpu_torch_image (Python 3.11, torch 2.5.1+cu124, Tesla T4 14.58 GB VRAM)"
+
+progress:
+  total_folds: 0
+  completed_folds: 0
+  remaining_folds: 0
+  resumed_count: 0
+  elapsed_sec: 24.0
+
+metrics_headline:
+  sha256_verified: true
+  verified_file_count: 10
+  cuda_available: true
+  gpu_name: "Tesla T4"
+  checkpoint_roundtrip_ok: true
+  yaml_tracking_ok: true
+
+patches:
+  - patch_id: "p000.0_initial_setup"
+    parent_patch: null
+    recorded_at_utc: "2026-12-07T12:21:50+00:00"
+    summary: "Packed 6-track 30Hz dataset bundle, uploaded to mobilefog-classifier-vol, and built + smoke-tested CPU & GPU Modal images."
+    reason: "Prepare fast Modal cloud execution without re-running pose extraction."
+    changes:
+      - "Created modal_training/prepare_pose_dataset.py (matched quality_screening_all71/summary.csv within 1e-6)."
+      - "Created modal_training/artifacts.py with atomic checkpointing and fold resume markers."
+      - "Created modal_training/modal_env.py with cpu_tabular_image and gpu_torch_image."
+      - "Verified /vol/runs/_smoke_test/cpu_ready.json and gpu_ready.json on Modal."
+  - patch_id: "p000.1_yaml_tracking"
+    parent_patch: "p000.0_initial_setup"
+    recorded_at_utc: "2026-12-07T14:15:00+00:00"
+    summary: "Added structured YAML progress & patch tracking (experiment.yaml, patch_history.yaml, experiments_registry.yaml) locally and on Modal."
+    reason: "Ensure every experiment and code patch documents diffs, hyperparameters, and metrics cleanly."
+    changes:
+      - "Added atomic_write_yaml, read_yaml, init_experiment_yaml, update_experiment_progress, append_patch_entry to artifacts.py."
+      - "Bumped artifacts_schema.json to schema_version 1.1.0."
+      - "Created experiments/TEMPLATE_experiment.yaml, experiments/000_setup_modal_env.yaml, experiments/registry.yaml."
+      - "Updated setup_modal_resources.py with --resources-only sync and modal_env.py YAML verification."
+
+artifacts:
+  data_manifest: "data_bundle/dataset_manifest.json"
+  schema: "artifacts_schema.json"
+  experiment_yaml: "experiments/000_setup_modal_env.yaml"
+  registry_yaml: "experiments/registry.yaml"
+  template_yaml: "experiments/TEMPLATE_experiment.yaml"
+
+notes:
+  - "All 71 trials verified at ~29.98 Hz (window=60 frames, stride=30 frames)."
+  - "Modal proxy CA handled via sanctioned combined CA bundle in tls_helper.py."

@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 33,
+  "resumed_count": 0,
+  "elapsed_sec": 155.232,
+  "exp_id": "s1_yolo26n_lb4_clean_catboost",
+  "updated_at_utc": "2026-12-08T03:50:03.306198+00:00"
+}

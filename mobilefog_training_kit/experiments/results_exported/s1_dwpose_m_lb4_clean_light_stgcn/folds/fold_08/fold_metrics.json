@@ -1,0 +1,19 @@
+{
+  "model": "light_stgcn",
+  "epochs_completed": 22,
+  "best_epoch": 12,
+  "finished_early": true,
+  "inner_val_pr_auc": 0.5052612707525508,
+  "chosen_threshold": 0.79,
+  "elapsed_sec": 26.669,
+  "n_inner_train_windows": 6361,
+  "n_inner_val_windows": 1523,
+  "n_test_windows": 118,
+  "n_test_pos": 80,
+  "test_roc_auc": 0.7881578947368421,
+  "test_pr_auc": 0.8705867960639131,
+  "test_f1": 0.725925925925926,
+  "test_specificity": 0.8421052631578947,
+  "subject_id": 8,
+  "completed_at_utc": "2026-12-07T17:50:08.869305+00:00"
+}

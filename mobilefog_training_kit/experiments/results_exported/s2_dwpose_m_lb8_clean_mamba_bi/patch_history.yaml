@@ -1,0 +1,15 @@
+exp_id: s2_dwpose_m_lb8_clean_mamba_bi
+patches:
+- patch_id: s2_dwpose_m_lb8_clean_mamba_bi.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-08T07:02:59.909615+00:00'
+  summary: LOSO benchmark on track=dwpose_m_lb8, input=clean_causal, cohort=clean68,
+    model=mamba_bi.
+  reason: Recorded training execution config.
+  changes:
+  - Run mamba_bi on dwpose_m_lb8 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 50
+    resume: true
+  updated_at_utc: '2026-12-08T07:19:30.800209+00:00'
+updated_at_utc: '2026-12-08T07:19:30.800209+00:00'

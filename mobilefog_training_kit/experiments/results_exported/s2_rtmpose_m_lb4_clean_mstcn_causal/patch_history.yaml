@@ -1,0 +1,15 @@
+exp_id: s2_rtmpose_m_lb4_clean_mstcn_causal
+patches:
+- patch_id: s2_rtmpose_m_lb4_clean_mstcn_causal.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-08T05:08:40.636598+00:00'
+  summary: LOSO benchmark on track=rtmpose_m_lb4, input=clean_causal, cohort=clean68,
+    model=mstcn_causal.
+  reason: Recorded training execution config.
+  changes:
+  - Run mstcn_causal on rtmpose_m_lb4 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 50
+    resume: true
+  updated_at_utc: '2026-12-08T07:17:17.201136+00:00'
+updated_at_utc: '2026-12-08T07:17:17.201136+00:00'

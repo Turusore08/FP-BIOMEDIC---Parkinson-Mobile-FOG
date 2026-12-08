@@ -1,0 +1,20 @@
+{
+  "model": "mstcn_acausal",
+  "epochs_completed": 27,
+  "best_epoch": 12,
+  "finished_early": true,
+  "inner_val_pr_auc": 0.6094412149747328,
+  "chosen_threshold": 0.53,
+  "elapsed_sec": 32.39,
+  "n_train_trials": 55,
+  "n_val_trials": 10,
+  "n_test_trials": 3,
+  "n_test_windows": 354,
+  "n_test_pos": 7,
+  "test_roc_auc": 0.9810621655002059,
+  "test_pr_auc": 0.5583513708513708,
+  "test_f1": 0.35,
+  "test_specificity": 0.9250720461095101,
+  "subject_id": 18,
+  "completed_at_utc": "2026-12-08T05:17:57.875495+00:00"
+}

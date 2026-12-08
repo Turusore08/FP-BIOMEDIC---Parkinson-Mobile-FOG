@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 23.869,
+  "exp_id": "s1_rtmpose_m_lb4_raw_logreg",
+  "updated_at_utc": "2026-12-07T18:16:46.239455+00:00"
+}

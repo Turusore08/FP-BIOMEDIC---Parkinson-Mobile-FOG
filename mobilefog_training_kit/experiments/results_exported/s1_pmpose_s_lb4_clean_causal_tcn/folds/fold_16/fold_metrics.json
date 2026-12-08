@@ -1,0 +1,19 @@
+{
+  "model": "causal_tcn",
+  "epochs_completed": 16,
+  "best_epoch": 6,
+  "finished_early": true,
+  "inner_val_pr_auc": 0.8483523072338656,
+  "chosen_threshold": 0.74,
+  "elapsed_sec": 15.069,
+  "n_inner_train_windows": 6602,
+  "n_inner_val_windows": 1164,
+  "n_test_windows": 236,
+  "n_test_pos": 39,
+  "test_roc_auc": 0.7691006117402056,
+  "test_pr_auc": 0.5908399703408355,
+  "test_f1": 0.5396825396825397,
+  "test_specificity": 0.9644670050761421,
+  "subject_id": 16,
+  "completed_at_utc": "2026-12-07T18:04:18.739657+00:00"
+}

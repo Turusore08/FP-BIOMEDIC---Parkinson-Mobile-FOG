@@ -1,0 +1,2 @@
+[2026-12-08T03:49:01.835558+00:00] START model=catboost inner_train=26 subjs (6602w) inner_val=6 subjs (1164w) test=(236w)
+[2026-12-08T03:49:04.366014+00:00] DONE fold_16 thr=0.72 val_pr_auc=0.9148 test_pr_auc=0.6524752277690787 elapsed=2.53s

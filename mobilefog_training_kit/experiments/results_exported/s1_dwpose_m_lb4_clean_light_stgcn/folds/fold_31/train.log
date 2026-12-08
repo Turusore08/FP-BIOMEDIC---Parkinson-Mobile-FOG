@@ -1,0 +1,18 @@
+[2026-12-07T17:57:22.732004+00:00] START model=light_stgcn device=cuda epochs=30 inner_train=26 subjs (6125w) inner_val=6 subjs (1523w)
+[2026-12-07T17:57:23.694673+00:00] epoch=1/30 train_loss=0.9808 val_loss=1.0881 val_pr_auc=0.6066 lr=9.97e-04 (0.85s)
+[2026-12-07T17:57:24.468111+00:00] epoch=2/30 train_loss=0.6793 val_loss=0.7482 val_pr_auc=0.6940 lr=9.89e-04 (0.76s)
+[2026-12-07T17:57:25.237314+00:00] epoch=3/30 train_loss=0.5813 val_loss=1.3541 val_pr_auc=0.7283 lr=9.76e-04 (0.75s)
+[2026-12-07T17:57:26.022374+00:00] epoch=4/30 train_loss=0.5548 val_loss=0.8864 val_pr_auc=0.7091 lr=9.57e-04 (0.77s)
+[2026-12-07T17:57:26.797312+00:00] epoch=5/30 train_loss=0.5102 val_loss=0.6815 val_pr_auc=0.7331 lr=9.33e-04 (0.76s)
+[2026-12-07T17:57:29.025188+00:00] epoch=6/30 train_loss=0.4840 val_loss=0.8219 val_pr_auc=0.7030 lr=9.05e-04 (0.75s)
+[2026-12-07T17:57:29.813958+00:00] epoch=7/30 train_loss=0.4600 val_loss=0.7697 val_pr_auc=0.6651 lr=8.72e-04 (0.78s)
+[2026-12-07T17:57:30.580960+00:00] epoch=8/30 train_loss=0.4374 val_loss=0.8231 val_pr_auc=0.7117 lr=8.35e-04 (0.75s)
+[2026-12-07T17:57:31.352278+00:00] epoch=9/30 train_loss=0.4350 val_loss=0.9087 val_pr_auc=0.6883 lr=7.94e-04 (0.76s)
+[2026-12-07T17:57:32.225188+00:00] epoch=10/30 train_loss=0.4182 val_loss=0.8425 val_pr_auc=0.6749 lr=7.50e-04 (0.76s)
+[2026-12-07T17:57:34.035154+00:00] epoch=11/30 train_loss=0.3674 val_loss=0.8626 val_pr_auc=0.6316 lr=7.03e-04 (0.77s)
+[2026-12-07T17:57:34.801461+00:00] epoch=12/30 train_loss=0.3706 val_loss=0.8919 val_pr_auc=0.6786 lr=6.55e-04 (0.75s)
+[2026-12-07T17:57:35.574907+00:00] epoch=13/30 train_loss=0.3431 val_loss=0.9428 val_pr_auc=0.6179 lr=6.04e-04 (0.76s)
+[2026-12-07T17:57:36.344247+00:00] epoch=14/30 train_loss=0.3222 val_loss=0.7811 val_pr_auc=0.6476 lr=5.52e-04 (0.76s)
+[2026-12-07T17:57:37.114030+00:00] epoch=15/30 train_loss=0.3019 val_loss=0.9783 val_pr_auc=0.6055 lr=5.00e-04 (0.76s)
+[2026-12-07T17:57:38.426470+00:00] DONE fold_31 best_ep=5/15 thr=0.82 val_pr_auc=0.7331 test_pr_auc=0.30072244325892955 elapsed=16.29s
+[2026-12-07T18:16:52.283084+00:00] RESUME_SKIP fold_31 already done.

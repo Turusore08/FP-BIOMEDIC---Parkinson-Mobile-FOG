@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 33,
+  "resumed_count": 0,
+  "elapsed_sec": 131.878,
+  "exp_id": "s1_dwpose_m_lb4_clean_catboost",
+  "updated_at_utc": "2026-12-08T03:49:36.792867+00:00"
+}

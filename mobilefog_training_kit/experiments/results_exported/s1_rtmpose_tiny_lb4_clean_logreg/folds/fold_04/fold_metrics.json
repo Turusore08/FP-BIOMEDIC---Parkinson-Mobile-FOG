@@ -1,0 +1,16 @@
+{
+  "model": "logreg",
+  "inner_val_pr_auc": 0.9394242961045925,
+  "chosen_threshold": 0.43,
+  "elapsed_sec": 0.699,
+  "n_inner_train_windows": 6592,
+  "n_inner_val_windows": 1298,
+  "n_test_windows": 112,
+  "n_test_pos": 15,
+  "test_roc_auc": 0.8865979381443299,
+  "test_pr_auc": 0.4885664914276415,
+  "test_f1": 0.6086956521739131,
+  "test_specificity": 0.8247422680412371,
+  "subject_id": 4,
+  "completed_at_utc": "2026-12-08T03:52:04.362323+00:00"
+}

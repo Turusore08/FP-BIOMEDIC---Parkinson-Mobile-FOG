@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 33,
+  "resumed_count": 0,
+  "elapsed_sec": 163.983,
+  "exp_id": "s1_rtmpose_tiny_lb4_clean_catboost",
+  "updated_at_utc": "2026-12-08T03:50:11.329671+00:00"
+}

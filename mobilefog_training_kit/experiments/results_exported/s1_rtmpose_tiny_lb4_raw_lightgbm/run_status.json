@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 33,
+  "resumed_count": 0,
+  "elapsed_sec": 94.072,
+  "exp_id": "s1_rtmpose_tiny_lb4_raw_lightgbm",
+  "updated_at_utc": "2026-12-08T03:53:57.768116+00:00"
+}

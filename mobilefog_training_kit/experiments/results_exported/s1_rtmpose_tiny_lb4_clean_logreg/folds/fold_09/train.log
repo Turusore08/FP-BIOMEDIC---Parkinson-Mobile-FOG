@@ -1,0 +1,2 @@
+[2026-12-08T03:52:12.919192+00:00] START model=logreg inner_train=26 subjs (6479w) inner_val=6 subjs (1298w) test=(225w)
+[2026-12-08T03:52:13.585686+00:00] DONE fold_09 thr=0.56 val_pr_auc=0.9540 test_pr_auc=0.5878430656120475 elapsed=0.66s

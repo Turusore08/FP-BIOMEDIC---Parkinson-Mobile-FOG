@@ -1,0 +1,20 @@
+{
+  "model": "mamba_causal",
+  "epochs_completed": 30,
+  "best_epoch": 15,
+  "finished_early": true,
+  "inner_val_pr_auc": 0.9815785195478967,
+  "chosen_threshold": 0.72,
+  "elapsed_sec": 84.259,
+  "n_train_trials": 56,
+  "n_val_trials": 11,
+  "n_test_trials": 1,
+  "n_test_windows": 112,
+  "n_test_pos": 15,
+  "test_roc_auc": 0.7828178694158076,
+  "test_pr_auc": 0.45993083482874897,
+  "test_f1": 0.2222222222222222,
+  "test_specificity": 0.9896907216494846,
+  "subject_id": 4,
+  "completed_at_utc": "2026-12-08T06:49:43.758608+00:00"
+}

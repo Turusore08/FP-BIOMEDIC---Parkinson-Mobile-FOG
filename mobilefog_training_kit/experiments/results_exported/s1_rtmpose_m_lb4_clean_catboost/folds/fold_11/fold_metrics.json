@@ -1,0 +1,16 @@
+{
+  "model": "catboost",
+  "inner_val_pr_auc": 0.9792862507855549,
+  "chosen_threshold": 0.7,
+  "elapsed_sec": 3.738,
+  "n_inner_train_windows": 6586,
+  "n_inner_val_windows": 1180,
+  "n_test_windows": 236,
+  "n_test_pos": 31,
+  "test_roc_auc": 0.9718332022029899,
+  "test_pr_auc": 0.889679023727992,
+  "test_f1": 0.7547169811320755,
+  "test_specificity": 0.9902439024390244,
+  "subject_id": 11,
+  "completed_at_utc": "2026-12-07T17:37:55.931974+00:00"
+}

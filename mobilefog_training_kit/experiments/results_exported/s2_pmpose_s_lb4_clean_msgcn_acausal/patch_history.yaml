@@ -1,0 +1,15 @@
+exp_id: s2_pmpose_s_lb4_clean_msgcn_acausal
+patches:
+- patch_id: s2_pmpose_s_lb4_clean_msgcn_acausal.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-08T06:07:23.627475+00:00'
+  summary: LOSO benchmark on track=pmpose_s_lb4, input=clean_causal, cohort=clean68,
+    model=msgcn_acausal.
+  reason: Recorded training execution config.
+  changes:
+  - Run msgcn_acausal on pmpose_s_lb4 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 50
+    resume: true
+  updated_at_utc: '2026-12-08T07:18:46.724681+00:00'
+updated_at_utc: '2026-12-08T07:18:46.724681+00:00'

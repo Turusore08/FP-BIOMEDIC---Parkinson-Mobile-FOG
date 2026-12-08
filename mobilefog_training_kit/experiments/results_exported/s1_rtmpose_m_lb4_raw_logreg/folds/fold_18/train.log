@@ -1,0 +1,3 @@
+[2026-12-07T17:38:00.887991+00:00] START model=logreg inner_train=26 subjs (6473w) inner_val=6 subjs (1175w) test=(354w)
+[2026-12-07T17:38:01.644710+00:00] DONE fold_18 thr=0.55 val_pr_auc=0.5614 test_pr_auc=0.12130349786470002 elapsed=0.75s
+[2026-12-07T18:16:33.918155+00:00] RESUME_SKIP fold_18 already complete.

@@ -1,0 +1,3 @@
+[2026-12-07T17:39:24.292292+00:00] START model=lightgbm inner_train=26 subjs (6473w) inner_val=6 subjs (1175w) test=(354w)
+[2026-12-07T17:39:24.924227+00:00] DONE fold_18 thr=0.45 val_pr_auc=0.6175 test_pr_auc=0.23509371255888195 elapsed=0.63s
+[2026-12-07T18:16:32.401641+00:00] RESUME_SKIP fold_18 already complete.

@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 513.844,
+  "exp_id": "s1_yolo26n_lb4_clean_causal_tcn",
+  "updated_at_utc": "2026-12-07T18:17:45.589963+00:00"
+}

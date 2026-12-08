@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 33,
+  "resumed_count": 0,
+  "elapsed_sec": 541.343,
+  "exp_id": "s1_dwpose_m_lb4_clean_causal_conv_gru",
+  "updated_at_utc": "2026-12-08T03:56:28.967742+00:00"
+}

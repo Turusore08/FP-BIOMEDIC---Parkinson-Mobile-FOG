@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 0,
+  "resumed_count": 33,
+  "elapsed_sec": 72.996,
+  "exp_id": "s1_rtmpose_m_lb4_clean_xgboost",
+  "updated_at_utc": "2026-12-07T18:17:31.672814+00:00"
+}

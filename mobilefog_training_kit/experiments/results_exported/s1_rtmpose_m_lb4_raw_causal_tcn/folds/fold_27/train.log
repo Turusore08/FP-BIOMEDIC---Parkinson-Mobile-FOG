@@ -1,0 +1,15 @@
+[2026-12-07T17:44:18.005865+00:00] START model=causal_tcn device=cuda epochs=30 inner_train=26 subjs (6119w) inner_val=6 subjs (1647w)
+[2026-12-07T17:44:18.578115+00:00] epoch=1/30 train_loss=0.8843 val_loss=1.1000 val_pr_auc=0.7030 lr=9.97e-04 (0.55s)
+[2026-12-07T17:44:19.097721+00:00] epoch=2/30 train_loss=0.5362 val_loss=0.7949 val_pr_auc=0.7089 lr=9.89e-04 (0.50s)
+[2026-12-07T17:44:19.608544+00:00] epoch=3/30 train_loss=0.4709 val_loss=1.0306 val_pr_auc=0.6044 lr=9.76e-04 (0.50s)
+[2026-12-07T17:44:20.121925+00:00] epoch=4/30 train_loss=0.4229 val_loss=0.7738 val_pr_auc=0.7017 lr=9.57e-04 (0.50s)
+[2026-12-07T17:44:20.635920+00:00] epoch=5/30 train_loss=0.3822 val_loss=0.9581 val_pr_auc=0.7022 lr=9.33e-04 (0.50s)
+[2026-12-07T17:44:22.828557+00:00] epoch=6/30 train_loss=0.3622 val_loss=0.8898 val_pr_auc=0.6810 lr=9.05e-04 (0.50s)
+[2026-12-07T17:44:23.335845+00:00] epoch=7/30 train_loss=0.3388 val_loss=1.3349 val_pr_auc=0.6430 lr=8.72e-04 (0.49s)
+[2026-12-07T17:44:23.840045+00:00] epoch=8/30 train_loss=0.3146 val_loss=1.2973 val_pr_auc=0.7023 lr=8.35e-04 (0.49s)
+[2026-12-07T17:44:24.381358+00:00] epoch=9/30 train_loss=0.3295 val_loss=1.1475 val_pr_auc=0.6792 lr=7.94e-04 (0.53s)
+[2026-12-07T17:44:24.975493+00:00] epoch=10/30 train_loss=0.2854 val_loss=1.0996 val_pr_auc=0.6948 lr=7.50e-04 (0.58s)
+[2026-12-07T17:44:27.639704+00:00] epoch=11/30 train_loss=0.2632 val_loss=1.6070 val_pr_auc=0.5564 lr=7.03e-04 (0.51s)
+[2026-12-07T17:44:28.173686+00:00] epoch=12/30 train_loss=0.2366 val_loss=1.0800 val_pr_auc=0.6911 lr=6.55e-04 (0.52s)
+[2026-12-07T17:44:29.074407+00:00] DONE fold_27 best_ep=2/12 thr=0.38 val_pr_auc=0.7089 test_pr_auc=0.807391372221964 elapsed=11.66s
+[2026-12-07T18:16:49.608201+00:00] RESUME_SKIP fold_27 already done.

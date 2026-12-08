@@ -1,0 +1,28 @@
+[2026-12-08T05:30:35.837185+00:00] START model=mstcn_acausal device=cuda epochs=50 train_trials=52 val_trials=14
+[2026-12-08T05:30:36.833153+00:00] epoch=1/50 train_loss=3.7988 val_loss=0.6831 val_pr_auc=0.1333 lr=9.99e-04 (0.86s)
+[2026-12-08T05:30:37.709959+00:00] epoch=2/50 train_loss=2.9073 val_loss=1.1772 val_pr_auc=0.0280 lr=9.96e-04 (0.78s)
+[2026-12-08T05:30:38.551104+00:00] epoch=3/50 train_loss=2.1329 val_loss=0.4424 val_pr_auc=0.1764 lr=9.91e-04 (0.78s)
+[2026-12-08T05:30:39.393333+00:00] epoch=4/50 train_loss=1.5305 val_loss=0.5323 val_pr_auc=0.3667 lr=9.84e-04 (0.78s)
+[2026-12-08T05:30:40.223602+00:00] epoch=5/50 train_loss=1.5326 val_loss=0.4474 val_pr_auc=0.2899 lr=9.76e-04 (0.78s)
+[2026-12-08T05:30:41.052146+00:00] epoch=6/50 train_loss=1.3641 val_loss=0.4722 val_pr_auc=0.3055 lr=9.65e-04 (0.78s)
+[2026-12-08T05:30:41.908147+00:00] epoch=7/50 train_loss=1.2609 val_loss=0.5028 val_pr_auc=0.3865 lr=9.52e-04 (0.79s)
+[2026-12-08T05:30:42.730883+00:00] epoch=8/50 train_loss=1.3296 val_loss=0.4650 val_pr_auc=0.3681 lr=9.38e-04 (0.78s)
+[2026-12-08T05:30:43.571169+00:00] epoch=9/50 train_loss=1.4002 val_loss=0.4485 val_pr_auc=0.3912 lr=9.22e-04 (0.78s)
+[2026-12-08T05:30:44.399421+00:00] epoch=10/50 train_loss=1.1815 val_loss=0.4700 val_pr_auc=0.3549 lr=9.05e-04 (0.78s)
+[2026-12-08T05:30:47.724320+00:00] epoch=11/50 train_loss=1.2911 val_loss=0.4684 val_pr_auc=0.3422 lr=8.85e-04 (0.91s)
+[2026-12-08T05:30:48.546604+00:00] epoch=12/50 train_loss=1.1909 val_loss=0.6307 val_pr_auc=0.3020 lr=8.64e-04 (0.78s)
+[2026-12-08T05:30:49.370460+00:00] epoch=13/50 train_loss=1.3257 val_loss=0.5047 val_pr_auc=0.3408 lr=8.42e-04 (0.78s)
+[2026-12-08T05:30:50.197036+00:00] epoch=14/50 train_loss=1.0608 val_loss=0.4170 val_pr_auc=0.3698 lr=8.19e-04 (0.78s)
+[2026-12-08T05:30:51.019307+00:00] epoch=15/50 train_loss=1.1770 val_loss=0.4653 val_pr_auc=0.3722 lr=7.94e-04 (0.78s)
+[2026-12-08T05:30:51.847455+00:00] epoch=16/50 train_loss=1.0558 val_loss=0.4714 val_pr_auc=0.2766 lr=7.68e-04 (0.78s)
+[2026-12-08T05:30:52.681479+00:00] epoch=17/50 train_loss=1.1048 val_loss=0.4622 val_pr_auc=0.3479 lr=7.41e-04 (0.79s)
+[2026-12-08T05:30:53.502022+00:00] epoch=18/50 train_loss=1.0442 val_loss=0.4864 val_pr_auc=0.3681 lr=7.13e-04 (0.78s)
+[2026-12-08T05:30:54.325707+00:00] epoch=19/50 train_loss=1.0736 val_loss=0.4394 val_pr_auc=0.2932 lr=6.84e-04 (0.78s)
+[2026-12-08T05:30:55.151176+00:00] epoch=20/50 train_loss=1.0534 val_loss=0.6507 val_pr_auc=0.3350 lr=6.55e-04 (0.78s)
+[2026-12-08T05:30:58.742061+00:00] epoch=21/50 train_loss=0.9276 val_loss=0.6560 val_pr_auc=0.3311 lr=6.24e-04 (0.88s)
+[2026-12-08T05:30:59.566021+00:00] epoch=22/50 train_loss=0.9475 val_loss=0.5219 val_pr_auc=0.3226 lr=5.94e-04 (0.78s)
+[2026-12-08T05:31:00.388127+00:00] epoch=23/50 train_loss=0.9163 val_loss=0.6002 val_pr_auc=0.3236 lr=5.63e-04 (0.78s)
+[2026-12-08T05:31:01.216569+00:00] epoch=24/50 train_loss=0.9143 val_loss=0.5028 val_pr_auc=0.3517 lr=5.31e-04 (0.78s)
+[2026-12-08T05:31:02.917558+00:00] DONE fold_10 best_ep=9/24 thr=0.14 val_pr_auc=0.3912 test_pr_auc=None elapsed=27.37s
+[2026-12-08T05:53:49.929170+00:00] RESUME_SKIP fold_10 already done.
+[2026-12-08T07:17:57.547717+00:00] RESUME_SKIP fold_10 already done.

@@ -1,0 +1,4 @@
+[2026-12-08T05:11:01.331363+00:00] START model=multirocket inner_train=25 subjs (6120w) inner_val=7 subjs (1528w) test=(354w)
+[2026-12-08T05:11:04.214974+00:00] DONE fold_32 alpha=10000 thr=0.50 val_pr_auc=0.9701 test_pr_auc=None elapsed=2.88s
+[2026-12-08T05:53:33.288497+00:00] RESUME_SKIP fold_32 already complete.
+[2026-12-08T07:17:21.956869+00:00] RESUME_SKIP fold_32 already complete.

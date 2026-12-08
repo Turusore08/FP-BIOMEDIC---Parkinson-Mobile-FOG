@@ -1,0 +1,15 @@
+exp_id: s2_rtmpose_m_lb4_clean_mamba_causal
+patches:
+- patch_id: s2_rtmpose_m_lb4_clean_mamba_causal.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-08T06:43:32.116376+00:00'
+  summary: LOSO benchmark on track=rtmpose_m_lb4, input=clean_causal, cohort=clean68,
+    model=mamba_causal.
+  reason: Recorded training execution config.
+  changes:
+  - Run mamba_causal on rtmpose_m_lb4 (clean_causal, clean68) folds=all
+  extra:
+    epochs: 50
+    resume: true
+  updated_at_utc: '2026-12-08T07:18:56.213482+00:00'
+updated_at_utc: '2026-12-08T07:18:56.213482+00:00'

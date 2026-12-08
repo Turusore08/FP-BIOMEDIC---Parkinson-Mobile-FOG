@@ -1,0 +1,16 @@
+{
+  "model": "xgboost",
+  "inner_val_pr_auc": 0.8636951598848611,
+  "chosen_threshold": 0.45,
+  "elapsed_sec": 0.64,
+  "n_inner_train_windows": 6243,
+  "n_inner_val_windows": 1523,
+  "n_test_windows": 236,
+  "n_test_pos": 232,
+  "test_roc_auc": 0.9213362068965518,
+  "test_pr_auc": 0.9985758003771851,
+  "test_f1": 0.9870689655172413,
+  "test_specificity": 0.25,
+  "subject_id": 19,
+  "completed_at_utc": "2026-12-08T03:51:42.526635+00:00"
+}

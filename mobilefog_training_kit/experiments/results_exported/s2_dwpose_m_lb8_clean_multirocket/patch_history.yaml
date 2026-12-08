@@ -1,0 +1,15 @@
+exp_id: s2_dwpose_m_lb8_clean_multirocket
+patches:
+- patch_id: s2_dwpose_m_lb8_clean_multirocket.0
+  parent_patch: null
+  recorded_at_utc: '2026-12-08T05:08:31.057730+00:00'
+  summary: LOSO benchmark on track=dwpose_m_lb8, input=clean_causal, cohort=clean68,
+    model=multirocket.
+  reason: Recorded training execution config.
+  changes:
+  - Run multirocket on dwpose_m_lb8 (clean_causal, clean68) folds=all
+  extra:
+    epochs: null
+    resume: true
+  updated_at_utc: '2026-12-08T07:17:12.285242+00:00'
+updated_at_utc: '2026-12-08T07:17:12.285242+00:00'

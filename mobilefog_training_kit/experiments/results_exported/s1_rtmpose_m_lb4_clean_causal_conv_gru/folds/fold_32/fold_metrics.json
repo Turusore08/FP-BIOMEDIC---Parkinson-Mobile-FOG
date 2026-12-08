@@ -1,0 +1,19 @@
+{
+  "model": "causal_conv_gru",
+  "epochs_completed": 30,
+  "best_epoch": 21,
+  "finished_early": false,
+  "inner_val_pr_auc": 0.9352373597554892,
+  "chosen_threshold": 0.29,
+  "elapsed_sec": 18.074,
+  "n_inner_train_windows": 6120,
+  "n_inner_val_windows": 1528,
+  "n_test_windows": 354,
+  "n_test_pos": 0,
+  "test_roc_auc": null,
+  "test_pr_auc": null,
+  "test_f1": 0.0,
+  "test_specificity": 0.9971751412429378,
+  "subject_id": 32,
+  "completed_at_utc": "2026-12-07T17:45:55.139351+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "lightgbm",
+  "inner_val_pr_auc": 0.5978586688269577,
+  "chosen_threshold": 0.43,
+  "elapsed_sec": 0.42,
+  "n_inner_train_windows": 6232,
+  "n_inner_val_windows": 1416,
+  "n_test_windows": 354,
+  "n_test_pos": 86,
+  "test_roc_auc": 0.5694203401596668,
+  "test_pr_auc": 0.3573983126813609,
+  "test_f1": 0.022988505747126436,
+  "test_specificity": 1.0,
+  "subject_id": 14,
+  "completed_at_utc": "2026-12-07T17:40:49.757191+00:00"
+}

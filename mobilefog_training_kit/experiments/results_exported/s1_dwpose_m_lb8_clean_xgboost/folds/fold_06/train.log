@@ -1,0 +1,2 @@
+[2026-12-08T03:51:18.004392+00:00] START model=xgboost inner_train=26 subjs (6120w) inner_val=6 subjs (1646w) test=(236w)
+[2026-12-08T03:51:19.132643+00:00] DONE fold_06 thr=0.46 val_pr_auc=0.2038 test_pr_auc=0.7 elapsed=1.13s

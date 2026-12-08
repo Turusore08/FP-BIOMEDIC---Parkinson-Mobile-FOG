@@ -1,0 +1,18 @@
+{
+  "model": "multirocket",
+  "inner_val_pr_auc": 0.8287948398455436,
+  "best_alpha": 3000.0,
+  "n_features": 2712,
+  "chosen_threshold": 0.33,
+  "elapsed_sec": 2.893,
+  "n_inner_train_windows": 6355,
+  "n_inner_val_windows": 1411,
+  "n_test_windows": 236,
+  "n_test_pos": 22,
+  "test_roc_auc": 0.7319456244689889,
+  "test_pr_auc": 0.2449208051002969,
+  "test_f1": 0.20689655172413793,
+  "test_specificity": 0.9813084112149533,
+  "subject_id": 5,
+  "completed_at_utc": "2026-12-08T05:09:39.254372+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "completed_folds": 33,
+  "total_folds": 33,
+  "completed_this_call": 33,
+  "resumed_count": 0,
+  "elapsed_sec": 162.489,
+  "exp_id": "s1_pmpose_s_lb4_clean_xgboost",
+  "updated_at_utc": "2026-12-08T03:53:03.648752+00:00"
+}
