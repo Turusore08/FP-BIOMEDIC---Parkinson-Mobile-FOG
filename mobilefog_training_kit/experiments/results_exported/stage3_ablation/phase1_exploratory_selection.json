@@ -1,0 +1,217 @@
+{
+  "warning": "Exploratory only: selecting from outer-LOSO scores reuses evaluation subjects. The existing cross-fitted OOF postprocessing may indirectly include each outer test subject in other models' training; it is not strict nested evaluation.",
+  "tracks": {
+    "dwpose_m_lb8": {
+      "chosen_exploratory": "C_base",
+      "rows": {
+        "C0_raw": {
+          "window_pr_auc": 0.8493239490574669,
+          "patient_pr_auc": 0.6149798062900609,
+          "episode_f1": 0.5873346158376191,
+          "false_alarm_per_hour": 25.987595377221908,
+          "fog_free_specificity": 0.9926444651934848
+        },
+        "C_base": {
+          "window_pr_auc": 0.8608427368490521,
+          "patient_pr_auc": 0.6094357332763491,
+          "episode_f1": 0.5837003902594883,
+          "false_alarm_per_hour": 50.316408070791354,
+          "fog_free_specificity": 0.9953314659197012
+        },
+        "C1a": {
+          "window_pr_auc": 0.8696897559993162,
+          "patient_pr_auc": 0.6233685382350984,
+          "episode_f1": 0.5569024787407274,
+          "false_alarm_per_hour": 30.411015866961808,
+          "fog_free_specificity": 0.9953107168793444
+        },
+        "C1b": {
+          "window_pr_auc": 0.8745695331983339,
+          "patient_pr_auc": 0.6281438778927375,
+          "episode_f1": 0.5566899130059674,
+          "false_alarm_per_hour": 35.387363917919195,
+          "fog_free_specificity": 0.9968668949061106
+        },
+        "C2": {
+          "window_pr_auc": 0.8524666457480187,
+          "patient_pr_auc": 0.605138248254144,
+          "episode_f1": 0.5470726945409367,
+          "false_alarm_per_hour": 53.63397343809628,
+          "fog_free_specificity": 0.990299823633157
+        },
+        "C3": {
+          "window_pr_auc": 0.8651794902530415,
+          "patient_pr_auc": 0.6160212747882036,
+          "episode_f1": 0.5687739850535245,
+          "false_alarm_per_hour": 46.99884270348643,
+          "fog_free_specificity": 0.993775287892935
+        },
+        "C4": {
+          "window_pr_auc": 0.8574853771539942,
+          "patient_pr_auc": 0.5997054677177226,
+          "episode_f1": 0.6223516476985707,
+          "false_alarm_per_hour": 23.77588513235196,
+          "fog_free_specificity": 0.9984230729328769
+        }
+      },
+      "gates": {
+        "C1a": {
+          "ranking": true,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.00884701915026409,
+          "patient_pr_delta": 0.013932804958749267,
+          "episode_f1_delta": -0.026797911518760875,
+          "fa_reduction_fraction": 0.3956043956043956
+        },
+        "C1b": {
+          "ranking": true,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.013726796349281756,
+          "patient_pr_delta": 0.018708144616388367,
+          "episode_f1_delta": -0.027010477253520904,
+          "fa_reduction_fraction": 0.2967032967032967
+        },
+        "C2": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.008376091101033434,
+          "patient_pr_delta": -0.004297485022205172,
+          "episode_f1_delta": -0.03662769571855162,
+          "fa_reduction_fraction": -0.0659340659340659
+        },
+        "C3": {
+          "ranking": true,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.004336753403989424,
+          "patient_pr_delta": 0.00658554151185442,
+          "episode_f1_delta": -0.014926405205963778,
+          "fa_reduction_fraction": 0.0659340659340659
+        },
+        "C4": {
+          "ranking": false,
+          "clinical": true,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.0033573596950579043,
+          "patient_pr_delta": -0.00973026555862655,
+          "episode_f1_delta": 0.038651257439082376,
+          "fa_reduction_fraction": 0.5274725274725275
+        }
+      }
+    },
+    "rtmpose_m_lb4": {
+      "chosen_exploratory": "C_base",
+      "rows": {
+        "C0_raw": {
+          "window_pr_auc": 0.847907658561763,
+          "patient_pr_auc": 0.6166448777079107,
+          "episode_f1": 0.55691531422977,
+          "false_alarm_per_hour": 33.728581234266734,
+          "fog_free_specificity": 0.9888888888888889
+        },
+        "C_base": {
+          "window_pr_auc": 0.842188761843036,
+          "patient_pr_auc": 0.6130697361042639,
+          "episode_f1": 0.6122031803379999,
+          "false_alarm_per_hour": 40.36371196887658,
+          "fog_free_specificity": 0.9931528166822284
+        },
+        "C1a": {
+          "window_pr_auc": 0.8372289992823494,
+          "patient_pr_auc": 0.6246069433910189,
+          "episode_f1": 0.5371403078295784,
+          "false_alarm_per_hour": 55.845683682966225,
+          "fog_free_specificity": 0.9947089947089948
+        },
+        "C1b": {
+          "window_pr_auc": 0.8607015595096664,
+          "patient_pr_auc": 0.6298613506864904,
+          "episode_f1": 0.5715617443994523,
+          "false_alarm_per_hour": 41.46956709131155,
+          "fog_free_specificity": 0.9969810146280734
+        },
+        "C2": {
+          "window_pr_auc": 0.8353709374541453,
+          "patient_pr_auc": 0.615799188234531,
+          "episode_f1": 0.5172597548700337,
+          "false_alarm_per_hour": 48.104697825921406,
+          "fog_free_specificity": 0.9856831621537504
+        },
+        "C3": {
+          "window_pr_auc": 0.8388877018180764,
+          "patient_pr_auc": 0.6008004864422632,
+          "episode_f1": 0.5601394221604988,
+          "false_alarm_per_hour": 43.6812773361815,
+          "fog_free_specificity": 0.9878618113912232
+        },
+        "C4": {
+          "window_pr_auc": 0.8567923982347599,
+          "patient_pr_auc": 0.6005317392313726,
+          "episode_f1": 0.5747003736231744,
+          "false_alarm_per_hour": 51.975190754443815,
+          "fog_free_specificity": 0.990227201991908
+        }
+      },
+      "gates": {
+        "C1a": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.0049597625606866425,
+          "patient_pr_delta": 0.011537207286755002,
+          "episode_f1_delta": -0.07506287250842147,
+          "fa_reduction_fraction": -0.3835616438356164
+        },
+        "C1b": {
+          "ranking": true,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.018512797666630387,
+          "patient_pr_delta": 0.016791614582226555,
+          "episode_f1_delta": -0.04064143593854763,
+          "fa_reduction_fraction": -0.027397260273972587
+        },
+        "C2": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.006817824388890781,
+          "patient_pr_delta": 0.002729452130267096,
+          "episode_f1_delta": -0.09494342546796619,
+          "fa_reduction_fraction": -0.1917808219178083
+        },
+        "C3": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.0033010600249596678,
+          "patient_pr_delta": -0.012269249662000603,
+          "episode_f1_delta": -0.052063758177501085,
+          "fa_reduction_fraction": -0.08219178082191776
+        },
+        "C4": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.014603636391723906,
+          "patient_pr_delta": -0.012537996872891255,
+          "episode_f1_delta": -0.03750280671482553,
+          "fa_reduction_fraction": -0.28767123287671237
+        }
+      }
+    }
+  }
+}

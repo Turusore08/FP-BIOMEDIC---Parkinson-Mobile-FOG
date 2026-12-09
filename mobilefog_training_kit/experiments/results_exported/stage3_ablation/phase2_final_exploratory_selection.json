@@ -1,0 +1,53 @@
+{
+  "warning": "Exploratory only: selecting from outer-LOSO scores reuses evaluation subjects. The existing cross-fitted OOF postprocessing may indirectly include each outer test subject in other models' training; it is not strict nested evaluation.",
+  "tracks": {
+    "dwpose_m_lb8": {
+      "chosen_exploratory": "B0",
+      "run_id": "s3_dwpose_m_lb8_C_base_catboost_B0",
+      "redundant_blocks": [
+        "FE4",
+        "FE1",
+        "FE6",
+        "FE3"
+      ],
+      "paired_subject_comparison": {
+        "baseline_window_pr_auc": 0.8608427368490521,
+        "candidate_window_pr_auc": 0.8608427368490521,
+        "window_pr_delta": 0.0,
+        "window_pr_delta_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_draws": 10000,
+        "valid_draws": 10000,
+        "subjects_resampled": 33,
+        "two_class_subjects": 23,
+        "patient_pr_delta_mean": 0.0,
+        "patient_pr_wilcoxon_p": 1.0
+      }
+    },
+    "rtmpose_m_lb4": {
+      "chosen_exploratory": "B0",
+      "run_id": "s3_rtmpose_m_lb4_C_base_catboost_B0",
+      "redundant_blocks": [
+        "FE6",
+        "FE1"
+      ],
+      "paired_subject_comparison": {
+        "baseline_window_pr_auc": 0.842188761843036,
+        "candidate_window_pr_auc": 0.842188761843036,
+        "window_pr_delta": 0.0,
+        "window_pr_delta_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_draws": 10000,
+        "valid_draws": 10000,
+        "subjects_resampled": 33,
+        "two_class_subjects": 23,
+        "patient_pr_delta_mean": 0.0,
+        "patient_pr_wilcoxon_p": 1.0
+      }
+    }
+  }
+}

@@ -151,6 +151,9 @@ def extract_tabular_features(dataset: WindowedPoseDataset) -> tuple[np.ndarray, 
     # Adjacent frame differences along time: (W, 59, J, 2)
     v_xy = np.diff(xy, axis=1) / dt
     v_valid = vm[:, 1:, :] & vm[:, :-1, :]
+    transition = dataset.transition_mask
+    if transition is not None:
+        v_valid &= ~(transition[:, 1:, None] | transition[:, :-1, None])
     acc_xy = np.diff(v_xy, axis=1) / dt
     acc_valid = v_valid[:, 1:, :] & v_valid[:, :-1, :]
     jerk_xy = np.diff(acc_xy, axis=1) / dt
@@ -229,6 +232,8 @@ def extract_tabular_features(dataset: WindowedPoseDataset) -> tuple[np.ndarray, 
             row.extend(_safe_stats_1d(adist))
             row.append(float(adist.min()))
             adj = ank_m[1:] & ank_m[:-1]
+            if transition is not None:
+                adj &= ~(transition[w, 1:] | transition[w, :-1])
             if adj.any():
                 d_full = np.where(ank_m, np.hypot(xy[w, :, 2, 0] - xy[w, :, 3, 0], xy[w, :, 2, 1] - xy[w, :, 3, 1]), 0.0)
                 rel_sp = np.abs(np.diff(d_full)[adj]) / dt

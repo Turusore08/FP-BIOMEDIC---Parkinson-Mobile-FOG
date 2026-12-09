@@ -45,6 +45,7 @@ class WindowedPoseDataset:
     win_end: np.ndarray       # (W,) int32
     usable_flag: np.ndarray   # (W,) bool
     trials_meta: dict[str, dict[str, Any]]
+    transition_mask: np.ndarray | None = None  # (W, 60), ambiguous bilateral identity
 
 
 @dataclass

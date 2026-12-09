@@ -1,0 +1,247 @@
+{
+  "warning": "Exploratory only: selecting from outer-LOSO scores reuses evaluation subjects. The existing cross-fitted OOF postprocessing may indirectly include each outer test subject in other models' training; it is not strict nested evaluation.",
+  "tracks": {
+    "dwpose_m_lb8": {
+      "baseline": {
+        "window_pr_auc": 0.8608427368490521,
+        "patient_pr_auc": 0.6094357332763491,
+        "episode_f1": 0.5837003902594883,
+        "false_alarm_per_hour": 50.316408070791354,
+        "fog_free_specificity": 0.9953314659197012
+      },
+      "rows": {
+        "Q_only": {
+          "window_pr_auc": 0.614945396853458,
+          "patient_pr_auc": 0.48869754097936124,
+          "episode_f1": 0.4355085177429396,
+          "false_alarm_per_hour": 84.04498930505808,
+          "fog_free_specificity": 0.868222844693433
+        },
+        "FE1": {
+          "window_pr_auc": 0.8582389660632946,
+          "patient_pr_auc": 0.5988703895288194,
+          "episode_f1": 0.4811596556764658,
+          "false_alarm_per_hour": 45.34006001983396,
+          "fog_free_specificity": 0.9922191098661687
+        },
+        "FE2": {
+          "window_pr_auc": 0.8885940550673884,
+          "patient_pr_auc": 0.6466298276995751,
+          "episode_f1": 0.5462731365682841,
+          "false_alarm_per_hour": 24.328812693569446,
+          "fog_free_specificity": 0.9981118373275236
+        },
+        "FE3": {
+          "window_pr_auc": 0.8538522757639782,
+          "patient_pr_auc": 0.6139617033668522,
+          "episode_f1": 0.5538837377158402,
+          "false_alarm_per_hour": 45.89298758105146,
+          "fog_free_specificity": 0.9965764083411143
+        },
+        "FE4": {
+          "window_pr_auc": 0.8590468412559404,
+          "patient_pr_auc": 0.6040324766947955,
+          "episode_f1": 0.4894686873659411,
+          "false_alarm_per_hour": 53.63397343809628,
+          "fog_free_specificity": 0.9885776532835356
+        },
+        "FE5": {
+          "window_pr_auc": 0.857017730502681,
+          "patient_pr_auc": 0.6061163944233173,
+          "episode_f1": 0.5259158151031098,
+          "false_alarm_per_hour": 42.57542221374653,
+          "fog_free_specificity": 0.9940035273368607
+        },
+        "FE6": {
+          "window_pr_auc": 0.8540306485487801,
+          "patient_pr_auc": 0.606475647900893,
+          "episode_f1": 0.5151859314892837,
+          "false_alarm_per_hour": 45.89298758105146,
+          "fog_free_specificity": 0.9875505757858699
+        }
+      },
+      "gates": {
+        "FE1": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.0026037707857574643,
+          "patient_pr_delta": -0.01056534374752971,
+          "episode_f1_delta": -0.10254073458302249,
+          "fa_reduction_fraction": 0.09890109890109898
+        },
+        "FE2": {
+          "ranking": true,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.02775131821833632,
+          "patient_pr_delta": 0.037194094423225965,
+          "episode_f1_delta": -0.03742725369120414,
+          "fa_reduction_fraction": 0.5164835164835164
+        },
+        "FE3": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.006990461085073951,
+          "patient_pr_delta": 0.00452597009050304,
+          "episode_f1_delta": -0.02981665254364807,
+          "fa_reduction_fraction": 0.08791208791208786
+        },
+        "FE4": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.0017958955931116627,
+          "patient_pr_delta": -0.005403256581553606,
+          "episode_f1_delta": -0.09423170289354715,
+          "fa_reduction_fraction": -0.0659340659340659
+        },
+        "FE5": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.0038250063463710626,
+          "patient_pr_delta": -0.003319338853031817,
+          "episode_f1_delta": -0.05778457515637847,
+          "fa_reduction_fraction": 0.1538461538461539
+        },
+        "FE6": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": -0.006812088300272023,
+          "patient_pr_delta": -0.002960085375456112,
+          "episode_f1_delta": -0.06851445877020457,
+          "fa_reduction_fraction": 0.08791208791208786
+        }
+      },
+      "order": [
+        "FE2",
+        "FE4",
+        "FE1",
+        "FE5",
+        "FE6",
+        "FE3"
+      ]
+    },
+    "rtmpose_m_lb4": {
+      "baseline": {
+        "window_pr_auc": 0.842188761843036,
+        "patient_pr_auc": 0.6130697361042639,
+        "episode_f1": 0.6122031803379999,
+        "false_alarm_per_hour": 40.36371196887658,
+        "fog_free_specificity": 0.9931528166822284
+      },
+      "rows": {
+        "Q_only": {
+          "window_pr_auc": 0.6585519845248338,
+          "patient_pr_auc": 0.44393648047115775,
+          "episode_f1": 0.49759348389485386,
+          "false_alarm_per_hour": 40.916639530094066,
+          "fog_free_specificity": 0.885133312584293
+        },
+        "FE1": {
+          "window_pr_auc": 0.8493436184036288,
+          "patient_pr_auc": 0.597424770842602,
+          "episode_f1": 0.5841631104789,
+          "false_alarm_per_hour": 39.81078440765909,
+          "fog_free_specificity": 0.9934640522875817
+        },
+        "FE2": {
+          "window_pr_auc": 0.8865344926067474,
+          "patient_pr_auc": 0.6509146861025357,
+          "episode_f1": 0.4997129609185251,
+          "false_alarm_per_hour": 38.70492928522412,
+          "fog_free_specificity": 0.9940553999377529
+        },
+        "FE4": {
+          "window_pr_auc": 0.8525571282559834,
+          "patient_pr_auc": 0.6029867336739365,
+          "episode_f1": 0.5611899932386748,
+          "false_alarm_per_hour": 39.81078440765909,
+          "fog_free_specificity": 0.9863886295258845
+        },
+        "FE5": {
+          "window_pr_auc": 0.8507248071319842,
+          "patient_pr_auc": 0.594700508663569,
+          "episode_f1": 0.5640561339972837,
+          "false_alarm_per_hour": 41.46956709131155,
+          "fog_free_specificity": 0.9956427015250545
+        },
+        "FE6": {
+          "window_pr_auc": 0.8616092851903882,
+          "patient_pr_auc": 0.592180265556274,
+          "episode_f1": 0.5557699729834041,
+          "false_alarm_per_hour": 34.83443635670171,
+          "fog_free_specificity": 0.9635854341736694
+        }
+      },
+      "gates": {
+        "FE1": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.007154856560592782,
+          "patient_pr_delta": -0.015644965261661814,
+          "episode_f1_delta": -0.028040069859099903,
+          "fa_reduction_fraction": 0.013698630136986294
+        },
+        "FE2": {
+          "ranking": true,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.0443457307637114,
+          "patient_pr_delta": 0.037844949998271815,
+          "episode_f1_delta": -0.11249021941947485,
+          "fa_reduction_fraction": 0.04109589041095888
+        },
+        "FE4": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.01036836641294736,
+          "patient_pr_delta": -0.010083002430327337,
+          "episode_f1_delta": -0.05101318709932512,
+          "fa_reduction_fraction": 0.013698630136986294
+        },
+        "FE5": {
+          "ranking": false,
+          "clinical": false,
+          "safety": true,
+          "keep": false,
+          "window_pr_delta": 0.008536045288948135,
+          "patient_pr_delta": -0.018369227440694802,
+          "episode_f1_delta": -0.048147046340716204,
+          "fa_reduction_fraction": -0.027397260273972587
+        },
+        "FE6": {
+          "ranking": false,
+          "clinical": false,
+          "safety": false,
+          "keep": false,
+          "window_pr_delta": 0.019420523347352114,
+          "patient_pr_delta": -0.02088947054798984,
+          "episode_f1_delta": -0.05643320735459578,
+          "fa_reduction_fraction": 0.13698630136986295
+        }
+      },
+      "order": [
+        "FE2",
+        "FE6",
+        "FE4",
+        "FE5",
+        "FE1"
+      ]
+    }
+  }
+}

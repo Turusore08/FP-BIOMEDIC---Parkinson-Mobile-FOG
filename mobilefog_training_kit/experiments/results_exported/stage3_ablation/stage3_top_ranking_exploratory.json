@@ -1,0 +1,44 @@
+{
+  "dwpose_m_lb8": {
+    "selection": "B0+FE2",
+    "passes_gates": false,
+    "episode_f1": 0.5462731365682841,
+    "false_alarm_per_hour": 24.328812693569446,
+    "comparison": {
+      "baseline_window_pr_auc": 0.8608427368490521,
+      "candidate_window_pr_auc": 0.8885940550673884,
+      "window_pr_delta": 0.02775131821833632,
+      "window_pr_delta_bootstrap_95ci": [
+        0.009978281722258243,
+        0.06495628020683866
+      ],
+      "bootstrap_draws": 10000,
+      "valid_draws": 10000,
+      "subjects_resampled": 33,
+      "two_class_subjects": 23,
+      "patient_pr_delta_mean": 0.037194094423226,
+      "patient_pr_wilcoxon_p": 0.04844093322753906
+    }
+  },
+  "rtmpose_m_lb4": {
+    "selection": "B0+FE2",
+    "passes_gates": false,
+    "episode_f1": 0.4997129609185251,
+    "false_alarm_per_hour": 38.70492928522412,
+    "comparison": {
+      "baseline_window_pr_auc": 0.842188761843036,
+      "candidate_window_pr_auc": 0.8865344926067474,
+      "window_pr_delta": 0.0443457307637114,
+      "window_pr_delta_bootstrap_95ci": [
+        0.018377502123752068,
+        0.10132756052501374
+      ],
+      "bootstrap_draws": 10000,
+      "valid_draws": 10000,
+      "subjects_resampled": 33,
+      "two_class_subjects": 23,
+      "patient_pr_delta_mean": 0.037844949998271774,
+      "patient_pr_wilcoxon_p": 0.05625271797180176
+    }
+  }
+}
