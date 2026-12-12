@@ -51,6 +51,9 @@ def train_final():
     assert np.allclose(p1, p2, rtol=0, atol=1e-12)
     manifest = {'model': 'yolo26n_lb4_catboost_final', 'status': 'research_prototype',
         'track': 'yolo26n_lb4', 'input_variant': 'clean_causal', 'fps': 30,
+        'yolo_checkpoint_url': 'https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-pose.pt',
+        'yolo_checkpoint_sha256': 'eb3bb8268828aeaf515cec23a4bfafd793944a86fe9af94ba7823609c14522a9',
+        'yolo_provenance_note': 'Extraction notebook logs this URL; 71 exported keypoint arrays match its outputs. Original checkpoint hash was not recorded.',
         'window_frames': 60, 'stride_frames': 30, 'joint_names': list(data.joint_names),
         'feature_names': names, 'feature_count': len(names), 'subjects': 33, 'windows': len(data.y),
         'positive_windows': npos, 'negative_windows': nneg, 'seed': 42,

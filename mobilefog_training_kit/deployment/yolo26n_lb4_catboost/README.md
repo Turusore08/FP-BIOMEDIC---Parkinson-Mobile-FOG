@@ -26,6 +26,31 @@ python -m deployment.yolo26n_lb4_catboost.example
 The example prints window start/end, FoG score, prediction, and usability.
 It contains synthetic values and has no clinical meaning.
 
+## YOLO checkpoint used in the extraction
+
+Use the official Ultralytics `yolo26n-pose.pt` release asset:
+
+`https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-pose.pt`
+
+SHA-256: `eb3bb8268828aeaf515cec23a4bfafd793944a86fe9af94ba7823609c14522a9`
+
+For example, on Windows PowerShell:
+
+```powershell
+curl.exe -L -o yolo26n-pose.pt https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-pose.pt
+Get-FileHash .\yolo26n-pose.pt -Algorithm SHA256
+```
+
+The extraction notebook logged that exact download URL and Ultralytics
+`8.4.216`; the released asset's SHA-256 was checked against the locally held
+weight file. All 71 exported COCO-keypoint arrays match that notebook's raw
+outputs exactly. The original extraction did not record a checkpoint hash,
+so byte identity of the original file cannot be independently proven. Pin the
+release asset and hash above to prevent silent drift. The training data were
+produced using 640-pixel input, detection confidence 0.20, 15% PatientLock
+crop padding, supervisor masking, and 0.20 IoU matching; matching the weight
+alone does not recreate these steps.
+
 ## Interface
 
 ```python
@@ -69,9 +94,8 @@ by the IMU annotation interval, so arbitrary unannotated video is not equivalent
 This is an **offline** pipeline: the full trial determines median height and
 short-gap interpolation may use future frames. The model has not been validated
 on new camera recordings, as a real-time detector, or on a mobile device.
-Original extraction used PatientLock boxes and the Turusore YOLO output; the
-exact original YOLO checkpoint is not confirmed to match a fresh Ultralytics
-download. Different tracking, crops or weights can change the inputs and scores.
+Original extraction used PatientLock boxes and the Turusore YOLO output.
+Different tracking, crops or weights can change the inputs and scores.
 
 The classifier was refit on all 33 `clean68` subjects, using 115 trees (median
 of the 33 LOSO models). Threshold 0.60 maximizes pooled LOSO out-of-fold F1;
